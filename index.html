@@ -80,9 +80,16 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <!-- 登录 -->
 <div id="auth" class="auth" hidden>
   <h2 style="margin-top:0">精听学习台</h2>
-  <div class="field"><label class="lbl">邮箱</label><input id="email" type="email" autocomplete="email"></div>
-  <div class="field"><label class="lbl">密码（至少 6 位）</label><input id="pwd" type="password" autocomplete="current-password"></div>
-  <div class="row"><button class="primary" id="signIn" style="flex:1">登录</button><button id="signUp" style="flex:1">注册</button></div>
+  <div id="loginBox">
+    <div class="field"><label class="lbl">邮箱</label><input id="email" type="email" autocomplete="email"></div>
+    <div class="field"><label class="lbl">密码（至少 6 位）</label><input id="pwd" type="password" autocomplete="current-password"></div>
+    <div class="row"><button class="primary" id="signIn" style="flex:1">登录</button><button id="signUp" style="flex:1">注册</button></div>
+    <p style="margin:12px 0 0;text-align:center"><a href="#" id="forgot">忘记密码？</a></p>
+  </div>
+  <div id="newPwd" hidden>
+    <div class="field"><label class="lbl">请设置新密码（至少 6 位）</label><input id="newPwdInput" type="password" autocomplete="new-password"></div>
+    <button class="primary" id="savePwd" style="width:100%">保存新密码</button>
+  </div>
   <p class="muted" id="authMsg"></p>
 </div>
 
@@ -260,6 +267,7 @@ async function enter(u){
   loaded = true; renderLib();
 }
 async function checkSession(){
+    if (location.hash.includes('type=recovery')) { showRecovery(); return; }
   const { data: { session } } = await sb.auth.getSession();
   session ? enter(session.user) : showAuth();
 }
@@ -555,7 +563,30 @@ $('#goLib').onclick = () => show('lib');
 $('#backLib').onclick = () => show('lib');
 $('#backLib2').onclick = () => show('lib');
 $('#goVocab').onclick = () => show('vocab');
-
+// ====== 忘记密码 ======
+function showRecovery(){
+  $('#auth').hidden = false; $('#app').hidden = true;
+  $('#loginBox').hidden = true; $('#newPwd').hidden = false;
+  $('#authMsg').textContent = '';
+}
+$('#forgot').onclick = async e => {
+  e.preventDefault();
+  const email = $('#email').value.trim();
+  if (!email) return showAuth('请先在上方邮箱框输入注册时的邮箱');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  showAuth(error ? '发送失败：' + error.message : '重置邮件已发送，请到邮箱点击链接');
+};
+sb.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') showRecovery();
+});
+$('#savePwd').onclick = async () => {
+  const p = $('#newPwdInput').value;
+  if (p.length < 6) return showAuth('密码至少 6 位');
+  const { error } = await sb.auth.updateUser({ password: p });
+  if (error) return showAuth('保存失败：' + error.message);
+  alert('密码已更新，请用新密码登录');
+  location.href = location.origin + location.pathname;
+};
 checkSession();
 </script>
 </body>
