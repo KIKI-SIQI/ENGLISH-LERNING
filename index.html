@@ -202,13 +202,16 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     <h3 style="margin-top:0">新增语料</h3>
     <div class="field"><label>标题</label><input id="mTitle" required></div>
     <div class="field"><label>分类</label><select id="mCat"></select></div>
+    <div id="dropZone" class="field" style="border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--muted);cursor:pointer" onclick="$('#mAudio').click()">
+  把音频文件拖到这里，或点击选择
+</div>
     <div class="field"><label>音频（可选，之后也可以在学习页上传）</label><input type="file" id="mAudio" accept="audio/*"></div>
     <div class="field">
       <label>文稿（每句以时间开头，例如 <code>00:02 Hello there.</code>；没有时间的行会接到上一句后面）</label>
       <textarea id="mText" rows="8" required></textarea>
     </div>
     <div class="row" style="justify-content:flex-end">
-      <button value="cancel">取消</button>
+<button value="cancel" formnovalidate>取消</button>
       <button class="primary" value="ok">保存</button>
     </div>
   </form>
@@ -376,6 +379,16 @@ $('#addMat').onclick = () => {
   $('#mTitle').value = ''; $('#mText').value = ''; $('#mAudio').value = '';
   $('#matDlg').showModal();
 };
+  const dz = $('#dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = 'var(--blue)'; });
+dz.addEventListener('dragleave', () => dz.style.borderColor = '');
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.style.borderColor = '';
+  const f = e.dataTransfer.files[0];
+  if (!f || !(f.type.startsWith('audio') || /\.(mp3|m4a|wav|aac|ogg)$/i.test(f.name))) return toast('请拖入音频文件');
+  $('#mAudio').files = e.dataTransfer.files;
+  dz.textContent = '已选择：' + f.name;
+});
 $('#matForm').addEventListener('submit', async e => {
   if (e.submitter && e.submitter.value === 'cancel') return;
   e.preventDefault();
