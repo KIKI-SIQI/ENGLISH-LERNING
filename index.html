@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>精听学习台</title>
 <style>
-:root{--bg:#f5f6f8;--surface:#fff;--text:#1d2129;--muted:#6b7280;--line:#e5e7eb;--accent:#e11d48;--blue:#2563eb;--fav:#fde68a;color-scheme:light}
+:root{--bg:#E6DACB;--surface:#fff;--text:#1d2129;--muted:#6b7280;--line:#e5e7eb;--accent:#e11d48;--blue:#2563eb;--fav:#fde68a;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--surface:#181b22;--text:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--accent:#fb7185;--blue:#60a5fa;--fav:#78591a;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1115;--surface:#181b22;--text:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--accent:#fb7185;--blue:#60a5fa;--fav:#78591a;color-scheme:dark}
 *{box-sizing:border-box}
@@ -213,7 +213,15 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     </div>
   </form>
 </dialog>
-
+<dialog id="catDlg" style="width:min(460px,92vw)">
+  <h3 style="margin-top:0">管理分类</h3>
+  <div id="catRows"></div>
+  <div class="row" style="margin:10px 0"><button id="addCatRow">+ 增加分类</button></div>
+  <div class="row" style="justify-content:flex-end">
+    <button id="catCancel">取消</button>
+    <button class="primary" id="catSave">保存</button>
+  </div>
+</dialog>
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -319,23 +327,47 @@ $('#matList').addEventListener('click', async e => {
     save(); renderLib();
   }
 });
+// ====== 管理分类（弹窗列表） ======
+let catDraft = [];
+function drawCatRows(){
+  $('#catRows').innerHTML = catDraft.map((r, i) =>
+    `<div class="row" style="margin-bottom:8px">
+      <input value="${esc(r.name)}" data-i="${i}" style="flex:1" placeholder="分类名称">
+      <button class="danger" data-rm="${i}">删除</button>
+    </div>`).join('');
+}
 $('#manageCat').onclick = () => {
-  const a = prompt('输入数字：1 新增分类  2 重命名  3 删除分类'); if (!a) return;
-  if (a === '1') { const n = prompt('新分类名称'); if (n && !db.categories.includes(n)) db.categories.push(n); }
-  if (a === '2') {
-    const o = prompt('要重命名的分类：\n' + db.categories.join('、')); if (!db.categories.includes(o)) return;
-    const n = prompt('新名称'); if (!n) return;
-    db.materials.forEach(m => { if (m.category === o) m.category = n; });
-    db.categories = db.categories.map(c => c === o ? n : c); if (db.curCat === o) db.curCat = n;
-  }
-  if (a === '3') {
-    const o = prompt('要删除的分类（其中语料会移到另一个分类）：\n' + db.categories.join('、'));
-    if (!db.categories.includes(o) || db.categories.length < 2) return;
-    const fb = db.categories.find(c => c !== o);
-    db.materials.forEach(m => { if (m.category === o) m.category = fb; });
-    db.categories = db.categories.filter(c => c !== o); if (db.curCat === o) db.curCat = '全部';
-  }
-  save(); renderLib();
+  catDraft = db.categories.map(c => ({ orig: c, name: c }));
+  drawCatRows();
+  $('#catDlg').showModal();
+};
+$('#addCatRow').onclick = () => { catDraft.push({ orig: null, name: '' }); drawCatRows(); };
+$('#catRows').addEventListener('input', e => {
+  if (e.target.matches('input')) catDraft[Number(e.target.dataset.i)].name = e.target.value;
+});
+$('#catRows').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  catDraft.splice(Number(b.dataset.rm), 1); drawCatRows();
+});
+$('#catCancel').onclick = () => $('#catDlg').close();
+$('#catSave').onclick = () => {
+  const rows = catDraft.map(r => ({ ...r, name: r.name.trim() }));
+  if (!rows.length) return toast('至少保留一个分类');
+  if (rows.some(r => !r.name)) return toast('分类名称不能为空');
+  if (new Set(rows.map(r => r.name)).size !== rows.length) return toast('分类名称不能重复');
+
+  // 原有分类改名的对照表；被删除的分类
+  const map = new Map(rows.filter(r => r.orig).map(r => [r.orig, r.name]));
+  const removed = db.categories.filter(c => !map.has(c));
+
+  db.materials.forEach(m => {
+    if (removed.includes(m.category)) m.category = rows[0].name; // 被删分类的语料移到第一个分类
+    else if (map.has(m.category)) m.category = map.get(m.category); // 改名
+  });
+  db.categories = rows.map(r => r.name);
+  db.curCat = map.get(db.curCat) || '全部';
+
+  save(); renderLib(); $('#catDlg').close(); toast('分类已保存');
 };
 
 // ====== 新增语料 ======
