@@ -77,19 +77,54 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 </head>
 <body>
 
-<!-- 登录 -->
+<!-- 登录 / 注册 -->
 <div id="auth" class="auth" hidden>
   <h2 style="margin-top:0">精听学习台</h2>
+  <div id="tabs" class="row" style="margin-bottom:14px">
+    <button id="tabLogin" class="primary" style="flex:1">登录</button>
+    <button id="tabReg" style="flex:1">注册</button>
+  </div>
+
   <div id="loginBox">
     <div class="field"><label class="lbl">邮箱</label><input id="email" type="email" autocomplete="email"></div>
-    <div class="field"><label class="lbl">密码（至少 6 位）</label><input id="pwd" type="password" autocomplete="current-password"></div>
-    <div class="row"><button class="primary" id="signIn" style="flex:1">登录</button><button id="signUp" style="flex:1">注册</button></div>
+    <div class="field"><label class="lbl">密码</label><input id="pwd" type="password" autocomplete="current-password"></div>
+    <button class="primary" id="signIn" style="width:100%">登录</button>
     <p style="margin:12px 0 0;text-align:center"><a href="#" id="forgot">忘记密码？</a></p>
   </div>
+
+  <div id="regBox" hidden>
+    <div class="field"><label class="lbl">邮箱</label><input id="rEmail" type="email" autocomplete="email"></div>
+    <div class="field"><label class="lbl">密码（至少 6 位）</label><input id="rPwd" type="password" autocomplete="new-password"></div>
+    <div class="field"><label class="lbl">再次输入密码</label><input id="rPwd2" type="password" autocomplete="new-password"></div>
+    <button class="primary" id="regSubmit" style="width:100%">提交注册</button>
+    <p class="muted" style="margin-top:10px">提交后，请打开邮箱点击确认链接，确认成功后会自动进入网站。</p>
+    <p style="margin:6px 0 0;text-align:center"><a href="#" id="resend">没收到确认邮件？重新发送</a></p>
+  </div>
+
   <div id="newPwd" hidden>
     <div class="field"><label class="lbl">请设置新密码（至少 6 位）</label><input id="newPwdInput" type="password" autocomplete="new-password"></div>
     <button class="primary" id="savePwd" style="width:100%">保存新密码</button>
   </div>
+
+  <p class="muted" id="authMsg"></p>
+</div>
+
+
+
+  <div id="regBox" hidden>
+    <div class="field"><label class="lbl">邮箱</label><input id="rEmail" type="email" autocomplete="email"></div>
+    <div class="field"><label class="lbl">密码（至少 6 位）</label><input id="rPwd" type="password" autocomplete="new-password"></div>
+    <div class="field"><label class="lbl">再次输入密码</label><input id="rPwd2" type="password" autocomplete="new-password"></div>
+    <button class="primary" id="regSubmit" style="width:100%">提交注册</button>
+  </div>
+
+
+
+  <div id="newPwd" hidden>
+    <div class="field"><label class="lbl">请设置新密码（至少 6 位）</label><input id="newPwdInput" type="password" autocomplete="new-password"></div>
+    <button class="primary" id="savePwd" style="width:100%">保存新密码</button>
+  </div>
+
   <p class="muted" id="authMsg"></p>
 </div>
 
@@ -282,19 +317,72 @@ async function checkSession(){
   const { data: { session } } = await sb.auth.getSession();
   session ? enter(session.user) : showAuth();
 }
+
+$('#signOut').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+// ====== 登录 / 注册 / 忘记密码 ======
+const REDIRECT = location.origin + location.pathname;
+let regEmail = '';
+function showPanel(name){
+  $('#loginBox').hidden = name !== 'login';
+  $('#regBox').hidden = name !== 'reg';
+  $('#newPwd').hidden = name !== 'recovery';
+  $('#tabs').hidden = name === 'recovery';
+  $('#tabLogin').className = name === 'login' ? 'primary' : '';
+  $('#tabReg').className = name === 'reg' ? 'primary' : '';
+  $('#authMsg').textContent = '';
+}
+function showRecovery(){ $('#auth').hidden = false; $('#app').hidden = true; showPanel('recovery'); }
+$('#tabLogin').onclick = () => showPanel('login');
+$('#tabReg').onclick = () => showPanel('reg');
+
+// 登录
 $('#signIn').onclick = async () => {
   const { data, error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#pwd').value });
   if (error) return showAuth('登录失败：' + error.message);
   enter(data.user);
 };
-$('#signUp').onclick = async () => {
-  const { data, error } = await sb.auth.signUp({ email: $('#email').value.trim(), password: $('#pwd').value });
-  if (error) return showAuth('注册失败：' + error.message);
-  if (!data.session) return showAuth('注册成功，请到邮箱点击确认链接后再登录');
-  enter(data.user);
-};
-$('#signOut').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
+// 注册：提交后发送确认邮件
+$('#regSubmit').onclick = async () => {
+  const email = $('#rEmail').value.trim(), p1 = $('#rPwd').value, p2 = $('#rPwd2').value;
+  if (!email) return showAuth('请输入邮箱');
+  if (p1.length < 6) return showAuth('密码至少 6 位');
+  if (p1 !== p2) return showAuth('两次输入的密码不一致');
+  const { data, error } = await sb.auth.signUp({ email, password: p1, options: { emailRedirectTo: REDIRECT } });
+  if (error) return showAuth('注册失败：' + error.message);
+  if (data.session) return enter(data.user);
+  regEmail = email;
+  showAuth(`确认邮件已发送到 ${email}，请打开邮件点击链接。确认成功后会自动进入网站。`);
+};
+
+// 重新发送确认邮件
+$('#resend').onclick = async e => {
+  e.preventDefault();
+  const email = regEmail || $('#rEmail').value.trim();
+  if (!email) return showAuth('请先填写邮箱并提交注册');
+  const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: REDIRECT } });
+  showAuth(error ? '发送失败：' + error.message : '确认邮件已重新发送，请查收');
+};
+
+// 忘记密码
+$('#forgot').onclick = async e => {
+  e.preventDefault();
+  const email = $('#email').value.trim();
+  if (!email) return showAuth('请先在登录框输入邮箱');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT });
+  showAuth(error ? '发送失败：' + error.message : '重置邮件已发送，请到邮箱点击链接');
+};
+
+// 设置新密码
+$('#savePwd').onclick = async () => {
+  const p = $('#newPwdInput').value;
+  if (p.length < 6) return showAuth('密码至少 6 位');
+  const { error } = await sb.auth.updateUser({ password: p });
+  if (error) return showAuth('保存失败：' + error.message);
+  alert('密码已更新，请用新密码登录');
+  location.href = REDIRECT;
+};
+sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showRecovery(); });
 function save(){
   if (!loaded) return;
   clearTimeout(saveT);
@@ -609,11 +697,7 @@ $('#backLib').onclick = () => show('lib');
 $('#backLib2').onclick = () => show('lib');
 $('#goVocab').onclick = () => show('vocab');
 // ====== 忘记密码 ======
-function showRecovery(){
-  $('#auth').hidden = false; $('#app').hidden = true;
-  $('#loginBox').hidden = true; $('#newPwd').hidden = false;
-  $('#authMsg').textContent = '';
-}
+
 $('#forgot').onclick = async e => {
   e.preventDefault();
   const email = $('#email').value.trim();
