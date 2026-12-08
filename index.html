@@ -361,7 +361,7 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
     <div class="field"><label>标题</label><input id="mTitle" required></div>
     <div class="field"><label>分类</label><select id="mCat"></select></div>
     <div class="field">
-      <div id="dropZone" style="border:2px dashed var(--p4);border-radius:12px;padding:16px;text-align:center;color:var(--muted);cursor:pointer" onclick="$('#mAudio').click()">把音频文件拖到这里，或点击选择</div>
+      <div id="dropZone" style="border:2px dashed var(--p4);border-radius:12px;padding:16px;text-align:center;color:var(--muted);cursor:pointer">把音频文件拖到这里，或点击选择</div>
       <input type="file" id="mAudio" accept="audio/*" hidden>
     </div>
     <div class="field">
@@ -400,12 +400,22 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 // ====== 配置：填入你在 Supabase 项目里的地址和公开 key ======
-const CONFIG = { url: 'https://YOUR-PROJECT.supabase.co', key: 'YOUR_SUPABASE_ANON_KEY' };
+const CONFIG = { url: 'https://fjmogirfyhsxfvkddzsg.supabase.co', key: 'sb_publishable_wFl7oJQwl_Hb6rjp48tdBA_LT6zFxWo' };
 const sb = supabase.createClient(CONFIG.url, CONFIG.key);
 
-// ====== 品牌 ======
-const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="3" y="11" width="3.5" height="10" rx="1.75" fill="url(#lg)"/><rect x="9.5" y="6" width="3.5" height="20" rx="1.75" fill="url(#lg)"/><rect x="16" y="9" width="3.5" height="14" rx="1.75" fill="url(#lg)"/><rect x="22.5" y="4" width="3.5" height="24" rx="1.75" fill="url(#lg)"/></svg>`;
+// ====== 工具函数（必须最先定义） ======
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { s = Math.max(0, s); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
+const wkey = w => w.toLowerCase().replace(/[^a-z']/g, '');
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000); }
 
+// ====== 品牌 logo ======
+const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="3" y="11" width="3.5" height="10" rx="1.75" fill="url(#lg)"/><rect x="9.5" y="6" width="3.5" height="20" rx="1.75" fill="url(#lg)"/><rect x="16" y="9" width="3.5" height="14" rx="1.75" fill="url(#lg)"/><rect x="22.5" y="4" width="3.5" height="24" rx="1.75" fill="url(#lg)"/></svg>`;
+$('#logoAuth').innerHTML = LOGO;
+$('#logoTop').innerHTML = LOGO;
+$('#logoFoot').innerHTML = LOGO;
 
 // ====== 首页数据（示例，替换为真实数据） ======
 const CATALOG = [
@@ -434,28 +444,16 @@ function card(c){
   </div>`;
 }
 function renderHome(){
-  document.getElementById('hotGrid').innerHTML = CATALOG.slice(0,6).map(card).join('');
-  document.getElementById('statsBox').innerHTML = `
+  $('#hotGrid').innerHTML = CATALOG.slice(0,6).map(card).join('');
+  $('#statsBox').innerHTML = `
     <div class="stat"><b>${ACH.rate}</b><span>课程完成率</span></div>
     <div class="stat"><b>${ACH.users}</b><span>总体学员</span></div>
     <div class="stat"><b>${ACH.hoursToday}</b><span>今日学习小时数</span></div>`;
 }
-function renderAll(){ document.getElementById('allGrid').innerHTML = CATALOG.map(card).join(''); }
+function renderAll(){ $('#allGrid').innerHTML = CATALOG.map(card).join(''); }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-learn]');
-  if (b) toast('该课程即将开放，可先在"我的内容"上传自己的语料');
+  if (e.target.closest('[data-learn]')) toast('该课程即将开放，可先在"我的内容"上传自己的语料');
 });
-
-// ====== 工具 ======
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = s => { s = Math.max(0, s); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
-const wkey = w => w.toLowerCase().replace(/[^a-z']/g, '');
-  document.getElementById('logoAuth').innerHTML = LOGO;
-document.getElementById('logoTop').innerHTML = LOGO;
-document.getElementById('logoFoot').innerHTML = LOGO;
-let toastT;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000); }
 
 const SEED = `00:02 What should you say when a recruiter asks you, "So, tell me about yourself"?
 00:07 A good answer leaves an amazing first impression, which can lead to your ultimate success.
@@ -594,8 +592,7 @@ document.addEventListener('click', e => {
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = async () => {
   const m = b.dataset.m;
   if (m === 'logout') { await sb.auth.signOut(); location.reload(); return; }
-  toast('该功能即将开放');
-  $('#menu').hidden = true;
+  $('#menu').hidden = true; toast('该功能即将开放');
 });
 
 // ====== 我的内容 ======
@@ -605,14 +602,12 @@ function renderMine(){
   $('#catChips').innerHTML = ['全部', ...db.categories].map(c =>
     `<button class="${db.curCat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const list = db.materials.filter(m => db.curCat === '全部' || m.category === db.curCat);
-  $('#matList').innerHTML = list.length ? list.map(m => {
-    const p = db.progress[m.id]?.idx || 0;
-    return `<div class="mcard">
+  $('#matList').innerHTML = list.length ? list.map(m => `
+    <div class="mcard">
       <div><h3>${esc(m.title)}</h3>
       <div class="muted">${esc(m.category)} · ${m.sentences.length} 句 · ${m.hasAudio ? '已有音频' : '未上传音频'}</div></div>
       <div class="row"><button class="primary" data-study="${m.id}">学习</button><button class="danger" data-del="${m.id}">删除</button></div>
-    </div>`;
-  }).join('') : '<p class="muted">这个分类下还没有语料，点击"+ 新语料"添加。</p>';
+    </div>`).join('') : '<p class="muted">这个分类下还没有语料，点击"+ 新语料"添加。</p>';
 }
 function renderTabsCounts(){ $('#vocabCount').textContent = db.vocab.length ? `(${db.vocab.length})` : ''; }
 $('#tabMat').onclick = () => { $('#matPane').hidden = false; $('#vocabPane').hidden = true; $('#tabMat').className = 'on'; $('#tabVocab').className = ''; };
@@ -632,8 +627,8 @@ $('#matList').addEventListener('click', async e => {
 // 管理分类
 let catDraft = [];
 function drawCatRows(){
-  $('#catRows').innerHTML = catDraft.map((r, i) =>
-    `<div class="row" style="margin-bottom:8px">
+  $('#catRows').innerHTML = catDraft.map((r, i) => `
+    <div class="row" style="margin-bottom:8px">
       <input value="${esc(r.name)}" data-i="${i}" style="flex:1" placeholder="分类名称">
       <button class="danger" data-rm="${i}">删除</button>
     </div>`).join('');
@@ -666,6 +661,7 @@ $('#addMat').onclick = () => {
   $('#dropZone').textContent = '把音频文件拖到这里，或点击选择';
   $('#matDlg').showModal();
 };
+$('#dropZone').addEventListener('click', () => $('#mAudio').click());
 const dz = $('#dropZone');
 dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = 'var(--p)'; });
 dz.addEventListener('dragleave', () => dz.style.borderColor = '');
@@ -883,7 +879,7 @@ async function openStudy(mid){
 $('#backMine').onclick = () => go('mine');
 
 // ====== 启动 ======
-mode = 'login'; renderMode();
+renderMode();
 $('#acc').value = localStorage.getItem(REMEMBER_KEY) || '';
 $('#remember').checked = !!$('#acc').value;
 checkSession();
