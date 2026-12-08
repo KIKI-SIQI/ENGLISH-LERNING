@@ -3,248 +3,351 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>精听学习台</title>
+<title>听力派</title>
 <style>
-:root{--bg:#E6DACB;--surface:#fff;--text:#1d2129;--muted:#6b7280;--line:#e5e7eb;--accent:#e11d48;--blue:#2563eb;--fav:#fde68a;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--surface:#181b22;--text:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--accent:#fb7185;--blue:#60a5fa;--fav:#78591a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1115;--surface:#181b22;--text:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--accent:#fb7185;--blue:#60a5fa;--fav:#78591a;color-scheme:dark}
+:root{
+  --p:#4F46E5; --p2:#7C3AED; --p3:#6366F1; --p4:#A5B4FC;
+  --soft:#EEF2FF; --soft2:#E0E7FF; --dark:#312E81;
+  --text:#1F2937; --muted:#6B7280; --line:#E5E7EB; --bg:#FFFFFF; --surface:#FFFFFF;
+  --fav:#FDE68A; --blue:var(--p); color-scheme:light;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 [hidden]{display:none!important}
-button,select,input,textarea{font:inherit;color:inherit}
-button{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
-button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-button.danger{color:var(--accent)}
-button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%}
+button,select,input,textarea,a{font:inherit}
+button{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:36px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:linear-gradient(90deg,var(--p),var(--p2));border-color:transparent;color:#fff}
+button.ghost{background:transparent;border-color:transparent;color:var(--p)}
+button.danger{color:#DC2626}
+button.on{background:var(--p);color:#fff;border-color:var(--p)}
+input,select,textarea{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p4);border-color:var(--p3)}
 textarea{resize:vertical}
+a{color:var(--p);text-decoration:none}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
 .muted{color:var(--muted);font-size:13px}
-header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header h1{font-size:17px;margin:0 auto 0 0}
-main{max-width:1200px;margin:0 auto;padding:16px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.card h3{margin:0 0 4px;font-size:16px}
-/* 登录 */
-.auth{max-width:360px;margin:60px auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
-.auth .field{margin-bottom:12px}
-/* 学习页：左文本、右播放器 */
-.wrap{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
-.player{position:sticky;top:70px}
+.lbl{font-size:13px;color:var(--muted)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+
+/* 顶部导航 */
+.top{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(90deg,#EEF2FF,#F3E8FF);border-bottom:1px solid var(--soft2)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--dark);white-space:nowrap}
+.nav{display:flex;gap:6px;margin:0 auto}
+.nav button{background:transparent;border:none;color:var(--dark);font-weight:500;padding:8px 14px;border-radius:999px;min-height:auto}
+.nav button.active{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(79,70,229,.15)}
+.avatarWrap{position:relative}
+#avatar{width:40px;height:40px;border-radius:50%;padding:0;border:2px solid #fff;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font-weight:600;min-height:auto}
+#menu{position:absolute;right:0;top:50px;width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(79,70,229,.15);padding:8px;z-index:20}
+#menu .mhead{padding:8px 10px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:6px;word-break:break-all}
+#menu button{display:block;width:100%;text-align:left;border:none;border-radius:8px;background:none;padding:9px 10px;min-height:auto}
+#menu button:hover{background:var(--soft)}
+
+main{max-width:1200px;margin:0 auto;padding:24px 20px 40px;min-height:60vh}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px}
+.sec-head h2{margin:0;font-size:20px;color:var(--dark)}
+
+/* 课程卡片 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 24px rgba(79,70,229,.14);transform:translateY(-2px)}
+.cover{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px}
+.badge{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--p);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ctitle{font-weight:600;font-size:16px;margin:0;color:var(--text)}
+.cauthor{font-size:13px;color:var(--muted)}
+.cmeta{font-size:13px;color:var(--muted)}
+.cfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.price{font-size:18px;font-weight:700;color:#DC2626}
+.price.free{color:#059669}
+
+/* 成就 + 页脚 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0 0}
+.stat{background:linear-gradient(135deg,var(--soft),#F5F3FF);border-radius:16px;padding:20px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--p)}
+.stat span{color:var(--muted);font-size:14px}
+footer{background:var(--dark);color:#C7D2FE;margin-top:40px;padding:36px 24px 24px}
+.fwrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:28px}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:6px 0;font-size:14px}
+footer .slogan{font-size:13px;color:#A5B4FC;margin-top:6px}
+.fbottom{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:12px;color:#A5B4FC}
+
+/* 学习页 */
+.study{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.player{position:sticky;top:84px}
 .bar{position:relative;margin:6px 0 2px}
-.bar input{padding:0;height:18px;accent-color:var(--blue);cursor:pointer}
+.bar input{padding:0;height:18px;accent-color:var(--p);cursor:pointer;border:none}
 .ticks{position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none}
-.tick{position:absolute;top:4px;width:2px;height:10px;background:var(--muted);opacity:.7;transform:translateX(-1px)}
+.tick{position:absolute;top:4px;width:2px;height:10px;background:var(--p3);opacity:.6;transform:translateX(-1px)}
 .times{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.big{width:60px;height:60px;border-radius:50%;font-size:20px;padding:0;background:var(--blue);color:#fff;border-color:var(--blue)}
-.lbl{font-size:13px;color:var(--muted)}
+.big{width:60px;height:60px;border-radius:50%;font-size:20px;padding:0;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:none}
 .tbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.tbar strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sent{padding:10px 12px;border-radius:10px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s}
+.tbar strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dark)}
+.sent{padding:10px 12px;border-radius:12px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s}
 .sent .line{display:flex;gap:10px;align-items:flex-start}
 .sent .t{color:var(--muted);font-size:12px;min-width:44px;padding-top:4px;font-variant-numeric:tabular-nums}
 .sent .tx{flex:1;font-size:16px;line-height:1.8;transition:font-size .2s}
-.sent.on{background:color-mix(in srgb,var(--blue) 12%,transparent)}
-.sent.on .tx{font-size:21px;font-weight:500;line-height:1.7}
-.sent.on .t{color:var(--blue)}
-.w{cursor:pointer;border-radius:3px;padding:0 1px}
-.w:hover{background:color-mix(in srgb,var(--blue) 18%,transparent)}
+.sent.on{background:var(--soft)}
+.sent.on .tx{font-size:21px;font-weight:500;line-height:1.7;color:var(--dark)}
+.sent.on .t{color:var(--p)}
+.w{cursor:pointer;border-radius:4px;padding:0 1px}
+.w:hover{background:var(--soft2)}
 .w.fav{background:var(--fav)}
-.note{margin:8px 0 0 54px;width:calc(100% - 54px);min-height:44px;font-size:14px;cursor:text}
+.note{margin:8px 0 0 54px;width:calc(100% - 54px);min-height:44px;font-size:14px;background:#fff}
 .sent.on .note{min-height:60px}
-/* 单词弹窗 */
-#pop{position:fixed;z-index:20;width:260px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-#pop .word{font-size:20px;font-weight:600}
-#pop .mean{margin:6px 0;min-height:24px}
-dialog{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;width:min(560px,92vw);padding:18px}
-dialog::backdrop{background:rgba(0,0,0,.4)}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;font-size:14px;z-index:30}
-#toast.show{opacity:1}
-@media (max-width:860px){
-  .wrap{grid-template-columns:1fr}
-  .player{position:sticky;top:0;z-index:4;background:var(--bg);order:-1;padding-bottom:6px}
-  .panel.player{border-radius:0 0 12px 12px}
-  .big{width:52px;height:52px}
-  .sent.on .tx{font-size:19px}
-  header h1{width:100%}
-}
 
-.auth{max-width:380px;margin:50px auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
-.auth-title{text-align:center;margin:0 0 22px;font-weight:600;font-size:22px}
-.auth .field{margin-bottom:14px}
-.auth .field input{padding:14px;border-radius:12px}
+/* 弹窗、菜单 */
+#pop{position:fixed;z-index:30;width:260px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(79,70,229,.18)}
+#pop .word{font-size:20px;font-weight:600;color:var(--dark)}
+#pop .mean{margin:6px 0;min-height:24px}
+dialog{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(560px,92vw);padding:20px}
+dialog::backdrop{background:rgba(30,27,75,.35)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:9px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;font-size:14px;z-index:40}
+#toast.show{opacity:1}
+
+/* 登录 */
+#auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#EEF2FF,#F5F3FF)}
+.auth-card{width:100%;max-width:380px;background:#fff;border-radius:20px;padding:28px;box-shadow:0 12px 40px rgba(79,70,229,.12)}
+.auth-title{text-align:center;margin:12px 0 20px;font-weight:700;font-size:22px;color:var(--dark)}
 .pwd-wrap{position:relative}
 .pwd-wrap .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--muted);min-height:auto;padding:4px 8px}
-.between{justify-content:space-between;margin:4px 0 14px}
+.between-row{display:flex;justify-content:space-between;margin:4px 0 14px;font-size:13px}
 .agree{display:flex;gap:6px;align-items:flex-start;margin-bottom:16px;font-size:13px}
-.agree input{margin-top:4px}
+.agree input{width:auto;margin-top:4px}
 .big-btn{width:100%;padding:12px;border-radius:24px;font-size:16px}
 .switch{text-align:center;margin:18px 0 0}
 .divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:20px 0 14px}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 .third{display:flex;justify-content:center;gap:12px}
-.third button{min-width:90px}</style>
+.third button{min-width:90px}
+
+/* 我的内容 */
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.mcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.mcard h3{margin:0 0 4px;font-size:16px}
+.pbar{height:6px;background:var(--soft2);border-radius:999px;overflow:hidden;margin-top:6px;width:220px;max-width:100%}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2))}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .fwrap{grid-template-columns:1fr 1fr}
+  .study{grid-template-columns:1fr}
+  .player{position:sticky;top:64px;z-index:5;background:#fff;order:-1}
+  .nav{display:none}
+  .stats{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .fwrap{grid-template-columns:1fr}
+  .top{padding:0 14px}
+  .brand span{display:none}
+}
+</style>
 </head>
 <body>
 
-<!-- 登录 / 注册 -->
-<div id="auth" class="auth" hidden>
-  <div id="loginCard">
-    <h2 class="auth-title" id="authTitle">欢迎登录</h2>
-
-    <div class="field"><input id="acc" type="text" placeholder="请输入邮箱（手机号登录即将开放）" autocomplete="username"></div>
-
-    <div class="field pwd-wrap">
-      <input id="pwd" type="password" placeholder="请输入密码" autocomplete="current-password">
-      <button type="button" class="eye" id="togglePwd">显示</button>
+<!-- 登录 -->
+<div id="auth" hidden>
+  <div class="auth-card">
+    <div style="text-align:center">
+      <div id="logoAuth"></div>
+      <div style="font-weight:700;font-size:20px;color:var(--dark);margin-top:6px">听力派</div>
+      <div class="muted" style="margin-top:2px">让每一次听，都有进步。</div>
     </div>
-
-    <div class="field" id="pwd2Box" hidden>
-      <input id="pwd2" type="password" placeholder="再次输入密码" autocomplete="new-password">
+    <div id="loginCard">
+      <h2 class="auth-title" id="authTitle">欢迎登录</h2>
+      <div class="field"><input id="acc" type="text" placeholder="请输入邮箱" autocomplete="username"></div>
+      <div class="field pwd-wrap">
+        <input id="pwd" type="password" placeholder="请输入密码" autocomplete="current-password">
+        <button type="button" class="eye" id="togglePwd">显示</button>
+      </div>
+      <div class="field" id="pwd2Box" hidden>
+        <input id="pwd2" type="password" placeholder="再次输入密码" autocomplete="new-password">
+      </div>
+      <div class="between-row" id="loginOpts">
+        <label class="lbl"><input type="checkbox" id="remember" style="width:auto"> 记住账号</label>
+        <a href="#" id="forgot">忘记密码？</a>
+      </div>
+      <label class="agree">
+        <input type="checkbox" id="agree">
+        <span>我已阅读并同意 <a href="#" id="showPolicy">隐私政策</a> 和用户协议</span>
+      </label>
+      <button class="primary big-btn" id="mainBtn">登录</button>
+      <div class="divider"><span>其他登录方式</span></div>
+      <div class="third">
+        <button type="button" disabled>微信</button>
+        <button type="button" disabled>支付宝</button>
+        <button type="button" disabled>QQ</button>
+      </div>
+      <p class="muted" style="text-align:center;font-size:12px;margin:8px 0 0">微信、支付宝、QQ 登录暂未开放</p>
+      <p class="switch"><span id="switchText">还没有账号？</span> <a href="#" id="toggleMode">注册</a></p>
     </div>
-
-    <div class="row between" id="loginOpts">
-      <label class="lbl"><input type="checkbox" id="remember" style="width:auto"> 记住账号</label>
-      <a href="#" id="forgot">忘记密码？</a>
+    <div id="newPwd" hidden>
+      <h2 class="auth-title">设置新密码</h2>
+      <div class="field"><input id="newPwdInput" type="password" placeholder="请输入新密码（至少 6 位）" autocomplete="new-password"></div>
+      <button class="primary big-btn" id="savePwd">保存新密码</button>
     </div>
-
-    <label class="lbl agree">
-      <input type="checkbox" id="agree" style="width:auto">
-      <span>我已阅读并同意 <a href="#" id="showPolicy">隐私政策</a> 和用户协议</span>
-    </label>
-
-    <button class="primary big-btn" id="mainBtn">登录</button>
-
-    <div class="divider"><span>其他登录方式</span></div>
-    <div class="third">
-      <button type="button" disabled>微信</button>
-      <button type="button" disabled>支付宝</button>
-      <button type="button" disabled>QQ</button>
-    </div>
-    <p class="muted" style="text-align:center;font-size:12px;margin:8px 0 0">微信、支付宝、QQ 登录需要企业开发者资质，暂未开放</p>
-
-    <p class="switch"><span id="switchText">还没有账号？</span> <a href="#" id="toggleMode">注册</a></p>
+    <p class="muted" id="authMsg" style="text-align:center;margin:12px 0 0"></p>
   </div>
-
-  <div id="newPwd" hidden>
-    <h2 class="auth-title">设置新密码</h2>
-    <div class="field"><input id="newPwdInput" type="password" placeholder="请输入新密码（至少 6 位）" autocomplete="new-password"></div>
-    <button class="primary big-btn" id="savePwd">保存新密码</button>
-  </div>
-
-  <p class="muted" id="authMsg"></p>
 </div>
-
-<dialog id="policyDlg" style="width:min(520px,92vw)">
-  <h3 style="margin-top:0">隐私政策</h3>
-  <div class="muted" style="max-height:50vh;overflow:auto;font-size:14px">
-    这里放你的隐私政策正文。通常需要说明：收集哪些信息（邮箱、学习进度、批注、收藏的单词、上传的音频），这些信息用来做什么，保存在哪里，保存多久，以及用户如何删除自己的账号和数据。
-  </div>
-  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="primary" id="closePolicy">我知道了</button></div>
-</dialog>
 
 <!-- 主界面 -->
 <div id="app" hidden>
-<header>
-  <h1>精听学习台</h1>
-  <button id="goLib">语料库</button>
-  <button id="goVocab">收藏单词 <span id="vocabCount" class="muted"></span></button>
-  <span class="muted" id="who"></span>
-  <button id="signOut">退出</button>
-</header>
-
-<main>
-  <!-- 语料库 -->
-  <section id="libView">
-    <div class="row" style="justify-content:space-between">
-      <div class="chips" id="catChips"></div>
-      <div class="row">
-        <button id="manageCat">管理分类</button>
-        <button class="primary" id="addMat">+ 新语料</button>
+  <header class="top">
+    <div class="brand"><span id="logoTop"></span><span>听力派</span></div>
+    <nav class="nav">
+      <button data-nav="home" class="active">语料广场</button>
+      <button data-nav="mine">我的内容</button>
+      <button data-nav="progress">学习进度</button>
+    </nav>
+    <div class="avatarWrap">
+      <button id="avatar" title="账户">K</button>
+      <div id="menu" hidden>
+        <div class="mhead" id="menuEmail"></div>
+        <button data-m="study">学习设置</button>
+        <button data-m="account">账户设置</button>
+        <button data-m="notice">通知管理</button>
+        <button data-m="logout" class="danger">退出登录</button>
       </div>
     </div>
-    <div id="matList"></div>
-  </section>
+  </header>
 
-  <!-- 学习页 -->
-  <section id="studyView" hidden>
-    <div class="row" style="margin-bottom:12px"><button id="backLib">← 返回</button></div>
-    <div class="wrap">
-      <!-- 左：全文 -->
-      <div class="panel">
-        <div class="tbar">
-          <strong id="studyTitle"></strong>
-          <button id="copyAll">复制全部文本</button>
-        </div>
-        <div class="muted" style="margin-bottom:6px">点击一句播放；点击单词查看翻译并可收藏；每句下方可以写批注。</div>
-        <div id="sents"></div>
+  <main>
+    <!-- 语料广场（首页） -->
+    <section id="vHome">
+      <div class="sec-head">
+        <h2>热门学习内容</h2>
+        <button class="ghost" id="moreBtn">更多 ›</button>
       </div>
+      <div class="grid" id="hotGrid"></div>
 
-      <!-- 右：播放器 -->
-      <div class="panel player">
-        <audio id="audio" preload="metadata"></audio>
-        <div class="bar">
-          <div class="ticks" id="ticks"></div>
-          <input type="range" id="seek" min="0" max="0" step="0.05" value="0">
-        </div>
-        <div class="times"><span id="cur">00:00</span><span id="dur">00:00</span></div>
-        <div class="muted" id="sentInfo" style="margin-top:4px"></div>
+      <div class="sec-head" style="margin-top:36px"><h2>我们的成就</h2></div>
+      <div class="stats" id="statsBox"></div>
+    </section>
 
-        <div class="ctrl" style="justify-content:center">
-          <button id="prevS">⏮ 上一句</button>
-          <button class="big" id="playBtn">▶</button>
-          <button id="nextS">下一句 ⏭</button>
+    <!-- 全部语料广场 -->
+    <section id="vAll" hidden>
+      <div class="sec-head"><h2>全部语料</h2><button class="ghost" data-nav="home">‹ 返回</button></div>
+      <div class="grid" id="allGrid"></div>
+    </section>
+
+    <!-- 我的内容 -->
+    <section id="vMine" hidden>
+      <div class="tabs">
+        <button id="tabMat" class="on">我的语料</button>
+        <button id="tabVocab">收藏单词 <span id="vocabCount" class="muted"></span></button>
+      </div>
+      <div id="matPane">
+        <div class="row between">
+          <div class="chips" id="catChips"></div>
+          <div class="row">
+            <button id="manageCat">管理分类</button>
+            <button class="primary" id="addMat">+ 新语料</button>
+          </div>
         </div>
-        <div class="ctrl">
-          <span class="lbl">倍速</span>
-          <select id="speed" style="width:auto">
-            <option value="0.5">0.5x</option>
-            <option value="0.75">0.75x</option>
-            <option value="1" selected>1x</option>
-            <option value="1.25">1.25x</option>
-            <option value="1.5">1.5x</option>
-          </select>
-          <span class="lbl">单句循环</span>
-          <select id="loopSel" style="width:auto">
-            <option value="1" selected>不循环</option>
-            <option value="3">3 遍</option>
-            <option value="5">5 遍</option>
-            <option value="10">10 遍</option>
-            <option value="20">20 遍</option>
-            <option value="Infinity">无限</option>
-          </select>
+        <div id="matList"></div>
+      </div>
+      <div id="vocabPane" hidden>
+        <div class="row" style="margin-bottom:12px">
+          <input id="vocabSearch" placeholder="搜索单词或释义" style="flex:1">
+          <button id="copyVocab">复制全部</button>
         </div>
-        <label class="lbl"><input type="checkbox" id="cont" style="width:auto"> 播完一句自动播下一句</label>
-        <div class="ctrl">
-          <label style="border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;background:var(--surface)">上传音频<input type="file" id="audioFile" accept="audio/*" hidden></label>
-          <span class="muted" id="audioTip"></span>
+        <div id="vocabList"></div>
+      </div>
+    </section>
+
+    <!-- 学习进度 -->
+    <section id="vProgress" hidden>
+      <div class="sec-head"><h2>学习进度</h2></div>
+      <div id="progList"></div>
+    </section>
+
+    <!-- 学习页 -->
+    <section id="vStudy" hidden>
+      <div class="row" style="margin-bottom:12px"><button id="backMine">‹ 返回我的内容</button></div>
+      <div class="study">
+        <div class="panel">
+          <div class="tbar">
+            <strong id="studyTitle"></strong>
+            <button id="copyAll">复制全部文本</button>
+          </div>
+          <div class="muted" style="margin-bottom:6px">点击一句播放；点击单词查看翻译并可收藏；每句下方可以写批注。</div>
+          <div id="sents"></div>
         </div>
+        <div class="panel player">
+          <audio id="audio" preload="metadata"></audio>
+          <div class="bar">
+            <div class="ticks" id="ticks"></div>
+            <input type="range" id="seek" min="0" max="0" step="0.05" value="0">
+          </div>
+          <div class="times"><span id="cur">00:00</span><span id="dur">00:00</span></div>
+          <div class="muted" id="sentInfo" style="margin-top:4px"></div>
+          <div class="ctrl" style="justify-content:center">
+            <button id="prevS">⏮ 上一句</button>
+            <button class="big" id="playBtn">▶</button>
+            <button id="nextS">下一句 ⏭</button>
+          </div>
+          <div class="ctrl">
+            <span class="lbl">倍速</span>
+            <select id="speed" style="width:auto">
+              <option value="0.5">0.5x</option><option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
+            </select>
+            <span class="lbl">单句循环</span>
+            <select id="loopSel" style="width:auto">
+              <option value="1" selected>不循环</option><option value="3">3 遍</option><option value="5">5 遍</option>
+              <option value="10">10 遍</option><option value="20">20 遍</option><option value="Infinity">无限</option>
+            </select>
+          </div>
+          <label class="lbl"><input type="checkbox" id="cont" style="width:auto"> 播完一句自动播下一句</label>
+          <div class="ctrl">
+            <label style="border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer;background:#fff">上传音频<input type="file" id="audioFile" accept="audio/*" hidden></label>
+            <span class="muted" id="audioTip"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="fwrap">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:18px"><span id="logoFoot"></span>听力派</div>
+        <div class="slogan">让每一次听，都有进步。</div>
+        <div class="slogan">Every listen is a step forward.</div>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <ul><li>关于听力派</li><li>课程列表</li><li>联系我们</li></ul>
+      </div>
+      <div>
+        <h4>课程分类</h4>
+        <ul><li>饮食购物</li><li>旅游户外</li><li>历史人文</li><li>商务英语</li></ul>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <ul>
+          <li>邮箱：ssq000708@gmail.com</li>
+          <li>电话：17300000000</li>
+          <li>地址：河南省郑州市二七区一百号</li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <!-- 收藏单词 -->
-  <section id="vocabView" hidden>
-    <div class="row" style="margin-bottom:12px">
-      <button id="backLib2">← 返回</button>
-      <strong style="flex:1">收藏单词</strong>
-      <button id="copyVocab">复制全部</button>
-    </div>
-    <input id="vocabSearch" placeholder="搜索单词或释义" style="margin-bottom:12px">
-    <div id="vocabList"></div>
-  </section>
-</main>
+    <div class="fbottom">© 听力派 · 自主上传 · 逐句精听 · 个性化学习</div>
+  </footer>
 </div>
 
 <!-- 单词弹窗 -->
 <div id="pop" hidden>
   <div class="word" id="popWord"></div>
-  <div class="mean muted" id="popMean">翻译中…</div>
+  <div class="mean muted" id="popMean"></div>
   <div class="row">
     <button id="popFav">☆ 收藏</button>
     <a id="popLink" target="_blank" rel="noopener" class="muted">查词典 ↗</a>
@@ -254,25 +357,27 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <!-- 新增语料 -->
 <dialog id="matDlg">
   <form method="dialog" id="matForm">
-    <h3 style="margin-top:0">新增语料</h3>
+    <h3 style="margin-top:0;color:var(--dark)">新增语料</h3>
     <div class="field"><label>标题</label><input id="mTitle" required></div>
     <div class="field"><label>分类</label><select id="mCat"></select></div>
-    <div id="dropZone" class="field" style="border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--muted);cursor:pointer" onclick="$('#mAudio').click()">
-  把音频文件拖到这里，或点击选择
-</div>
-    <div class="field"><label>音频（可选，之后也可以在学习页上传）</label><input type="file" id="mAudio" accept="audio/*"></div>
+    <div class="field">
+      <div id="dropZone" style="border:2px dashed var(--p4);border-radius:12px;padding:16px;text-align:center;color:var(--muted);cursor:pointer" onclick="$('#mAudio').click()">把音频文件拖到这里，或点击选择</div>
+      <input type="file" id="mAudio" accept="audio/*" hidden>
+    </div>
     <div class="field">
       <label>文稿（每句以时间开头，例如 <code>00:02 Hello there.</code>；没有时间的行会接到上一句后面）</label>
       <textarea id="mText" rows="8" required></textarea>
     </div>
     <div class="row" style="justify-content:flex-end">
-<button value="cancel" formnovalidate>取消</button>
+      <button value="cancel" formnovalidate>取消</button>
       <button class="primary" value="ok">保存</button>
     </div>
   </form>
 </dialog>
-<dialog id="catDlg" style="width:min(460px,92vw)">
-  <h3 style="margin-top:0">管理分类</h3>
+
+<!-- 管理分类 -->
+<dialog id="catDlg">
+  <h3 style="margin-top:0;color:var(--dark)">管理分类</h3>
   <div id="catRows"></div>
   <div class="row" style="margin:10px 0"><button id="addCatRow">+ 增加分类</button></div>
   <div class="row" style="justify-content:flex-end">
@@ -280,20 +385,77 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     <button class="primary" id="catSave">保存</button>
   </div>
 </dialog>
+
+<!-- 隐私政策 -->
+<dialog id="policyDlg" style="width:min(520px,92vw)">
+  <h3 style="margin-top:0;color:var(--dark)">隐私政策</h3>
+  <div class="muted" style="max-height:50vh;overflow:auto;font-size:14px">
+    这里放你的隐私政策正文。通常需要说明：收集哪些信息（邮箱、学习进度、批注、收藏的单词、上传的音频），这些信息用来做什么，保存在哪里，保存多久，以及用户如何删除自己的账号和数据。
+  </div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="primary" id="closePolicy">我知道了</button></div>
+</dialog>
+
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 // ====== 配置：填入你在 Supabase 项目里的地址和公开 key ======
-const CONFIG = { url: 'https://fjmogirfyhsxfvkddzsg.supabase.co', key: 'sb_publishable_wFl7oJQwl_Hb6rjp48tdBA_LT6zFxWo' };
+const CONFIG = { url: 'https://YOUR-PROJECT.supabase.co', key: 'YOUR_SUPABASE_ANON_KEY' };
 const sb = supabase.createClient(CONFIG.url, CONFIG.key);
 
+// ====== 品牌 ======
+const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="3" y="11" width="3.5" height="10" rx="1.75" fill="url(#lg)"/><rect x="9.5" y="6" width="3.5" height="20" rx="1.75" fill="url(#lg)"/><rect x="16" y="9" width="3.5" height="14" rx="1.75" fill="url(#lg)"/><rect x="22.5" y="4" width="3.5" height="24" rx="1.75" fill="url(#lg)"/></svg>`;
+$('#logoAuth') && 0;
+document.getElementById('logoAuth').innerHTML = LOGO;
+document.getElementById('logoTop').innerHTML = LOGO;
+document.getElementById('logoFoot').innerHTML = LOGO;
+
+// ====== 首页数据（示例，替换为真实数据） ======
+const CATALOG = [
+  { tag:'播客', title:'汤唯英文采访', author:'示例作者', rating:4.8, learners:12000, episodes:1, price:5.9, bg:'linear-gradient(135deg,#6366F1,#A855F7)' },
+  { tag:'旅游', title:'伦敦街头英语漫游', author:'示例作者', rating:4.7, learners:8600, episodes:6, price:0, bg:'linear-gradient(135deg,#0EA5E9,#6366F1)' },
+  { tag:'生活', title:'一周日常口语合集', author:'示例作者', rating:4.9, learners:15300, episodes:7, price:9.9, bg:'linear-gradient(135deg,#8B5CF6,#EC4899)' },
+  { tag:'求职', title:'面试自我介绍精听', author:'示例作者', rating:4.6, learners:6200, episodes:3, price:0, bg:'linear-gradient(135deg,#4F46E5,#312E81)' },
+  { tag:'商务英语', title:'职场会议英语', author:'示例作者', rating:4.5, learners:4100, episodes:5, price:19.9, bg:'linear-gradient(135deg,#7C3AED,#4338CA)' },
+  { tag:'饮食购物', title:'咖啡店点单对话', author:'示例作者', rating:4.8, learners:9100, episodes:2, price:0, bg:'linear-gradient(135deg,#A78BFA,#6366F1)' },
+  { tag:'饮食购物', title:'超市购物英语', author:'示例作者', rating:4.4, learners:3300, episodes:4, price:5.9, bg:'linear-gradient(135deg,#818CF8,#C084FC)' },
+  { tag:'历史人文', title:'博物馆导览精听', author:'示例作者', rating:4.7, learners:2900, episodes:3, price:6.9, bg:'linear-gradient(135deg,#4338CA,#0EA5E9)' },
+  { tag:'vlog', title:'日常 vlog 配音', author:'示例作者', rating:4.6, learners:5400, episodes:8, price:0, bg:'linear-gradient(135deg,#6366F1,#EC4899)' }
+];
+const ACH = { rate:'92%', users:'12,800', hoursToday:'356' }; // 替换为真实数据
+
+function card(c){
+  const price = c.price ? `<span class="price">¥${c.price}</span>` : `<span class="price free">免费</span>`;
+  return `<div class="card">
+    <div class="cover" style="background:${c.bg}"><span class="badge">${esc(c.tag)}</span>🎧</div>
+    <div class="cbody">
+      <h3 class="ctitle">${esc(c.title)}</h3>
+      <div class="cauthor">上传作者：${esc(c.author)}</div>
+      <div class="cmeta">★ ${c.rating} · ${c.learners.toLocaleString()} 人学习 · 共 ${c.episodes} 个片段</div>
+      <div class="cfoot">${price}<button class="primary" data-learn="${esc(c.title)}">立刻学习</button></div>
+    </div>
+  </div>`;
+}
+function renderHome(){
+  document.getElementById('hotGrid').innerHTML = CATALOG.slice(0,6).map(card).join('');
+  document.getElementById('statsBox').innerHTML = `
+    <div class="stat"><b>${ACH.rate}</b><span>课程完成率</span></div>
+    <div class="stat"><b>${ACH.users}</b><span>总体学员</span></div>
+    <div class="stat"><b>${ACH.hoursToday}</b><span>今日学习小时数</span></div>`;
+}
+function renderAll(){ document.getElementById('allGrid').innerHTML = CATALOG.map(card).join(''); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-learn]');
+  if (b) toast('该课程即将开放，可先在"我的内容"上传自己的语料');
+});
+
+// ====== 工具 ======
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = s => { s = Math.max(0, s); const m = Math.floor(s/60), r = Math.floor(s%60); return String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0'); };
+const fmt = s => { s = Math.max(0, s); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
 const wkey = w => w.toLowerCase().replace(/[^a-z']/g, '');
 let toastT;
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2000); }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000); }
 
 const SEED = `00:02 What should you say when a recruiter asks you, "So, tell me about yourself"?
 00:07 A good answer leaves an amazing first impression, which can lead to your ultimate success.
@@ -317,30 +479,33 @@ function parseTranscript(text){
   return out;
 }
 function seed(){
-  return { categories:['求职','生活','工作','vlog','播客'], curCat:'求职', dict:{},
+  return { categories:['求职','生活','工作','vlog','播客'], curCat:'全部', dict:{},
     materials:[{ id:'m1', title:'标准录音 1 · 自我介绍', category:'求职', hasAudio:false, sentences:parseTranscript(SEED) }],
     vocab:[], progress:{} };
 }
 
-// ====== 账号 ======
-let user = null, db = null, loaded = false, saveT = null;
+// ====== 账号与数据 ======
+let user = null, db = null, loaded = false, saveT = null, mode = 'login', regEmail = '';
+const REDIRECT = location.origin + location.pathname;
+const REMEMBER_KEY = 'listen-remember-email';
+
 function showAuth(msg){ $('#auth').hidden = false; $('#app').hidden = true; $('#authMsg').textContent = msg || ''; }
 async function enter(u){
-  user = u; $('#auth').hidden = true; $('#app').hidden = false; $('#who').textContent = u.email;
+  user = u; $('#auth').hidden = true; $('#app').hidden = false; $('#menuEmail').textContent = u.email;
+  $('#avatar').textContent = (u.email || 'K')[0].toUpperCase();
   const { data, error } = await sb.from('app_state').select('data').eq('user_id', u.id).maybeSingle();
-  if (error) { toast('读取数据失败：' + error.message); return; }
+  if (error) {
+    $('#app').innerHTML = `<main style="padding:24px"><h3>数据读取失败</h3><p class="muted">${esc(error.message)}</p><p>请把这段文字发给 Claude 来排查。</p></main>`;
+    return;
+  }
   db = (data && data.data) ? data.data : seed();
-  loaded = true; renderLib();
+  loaded = true; go('home');
 }
 async function checkSession(){
-    if (location.hash.includes('type=recovery')) { showRecovery(); return; }
+  if (location.hash.includes('type=recovery')) { showRecovery(); return; }
   const { data: { session } } = await sb.auth.getSession();
   session ? enter(session.user) : showAuth();
 }
-
-$('#signOut').onclick = async () => { await sb.auth.signOut(); location.reload(); };
-
-sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showRecovery(); });
 function save(){
   if (!loaded) return;
   clearTimeout(saveT);
@@ -350,22 +515,109 @@ function save(){
   }, 500);
 }
 
-// ====== 语料库 ======
-function renderLib(){
+// ====== 登录 / 注册 ======
+function renderMode(){
+  const reg = mode === 'reg';
+  $('#authTitle').textContent = reg ? '创建账号' : '欢迎登录';
+  $('#pwd2Box').hidden = !reg;
+  $('#loginOpts').hidden = reg;
+  $('#mainBtn').textContent = reg ? '注册' : '登录';
+  $('#switchText').textContent = reg ? '已有账号？' : '还没有账号？';
+  $('#toggleMode').textContent = reg ? '登录' : '注册';
+  $('#authMsg').textContent = '';
+}
+function showRecovery(){ $('#auth').hidden = false; $('#app').hidden = true; $('#loginCard').hidden = true; $('#newPwd').hidden = false; }
+$('#toggleMode').onclick = e => { e.preventDefault(); mode = mode === 'login' ? 'reg' : 'login'; renderMode(); };
+$('#togglePwd').onclick = () => {
+  const p = $('#pwd'), show = p.type === 'password';
+  p.type = show ? 'text' : 'password'; $('#togglePwd').textContent = show ? '隐藏' : '显示';
+};
+$('#showPolicy').onclick = e => { e.preventDefault(); $('#policyDlg').showModal(); };
+$('#closePolicy').onclick = () => $('#policyDlg').close();
+$('#mainBtn').onclick = async () => {
+  if (!$('#agree').checked) return showAuth('请先阅读并勾选同意隐私政策');
+  const acc = $('#acc').value.trim(), pw = $('#pwd').value;
+  if (!/^\S+@\S+\.\S+$/.test(acc)) return showAuth('请输入正确的邮箱');
+  if (pw.length < 6) return showAuth('密码至少 6 位');
+  if (mode === 'login') {
+    const { data, error } = await sb.auth.signInWithPassword({ email: acc, password: pw });
+    if (error) return showAuth('登录失败：' + error.message);
+    if ($('#remember').checked) localStorage.setItem(REMEMBER_KEY, acc); else localStorage.removeItem(REMEMBER_KEY);
+    enter(data.user);
+  } else {
+    if (pw !== $('#pwd2').value) return showAuth('两次输入的密码不一致');
+    const { data, error } = await sb.auth.signUp({ email: acc, password: pw, options: { emailRedirectTo: REDIRECT } });
+    if (error) return showAuth('注册失败：' + error.message);
+    if (data.session) return enter(data.user);
+    regEmail = acc;
+    showAuth(`确认邮件已发送到 ${acc}，请打开邮件点击链接，确认后即可登录。`);
+  }
+};
+$('#forgot').onclick = async e => {
+  e.preventDefault();
+  const acc = $('#acc').value.trim();
+  if (!acc) return showAuth('请先在上方输入注册时的邮箱');
+  const { error } = await sb.auth.resetPasswordForEmail(acc, { redirectTo: REDIRECT });
+  showAuth(error ? '发送失败：' + error.message : '重置邮件已发送，请到邮箱点击链接');
+};
+$('#savePwd').onclick = async () => {
+  const p = $('#newPwdInput').value;
+  if (p.length < 6) return showAuth('密码至少 6 位');
+  const { error } = await sb.auth.updateUser({ password: p });
+  if (error) return showAuth('保存失败：' + error.message);
+  alert('密码已更新，请用新密码登录');
+  location.href = REDIRECT;
+};
+sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showRecovery(); });
+
+// ====== 顶部导航与头像菜单 ======
+function setNav(name){ document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === name)); }
+function go(view){
+  const map = { home:'#vHome', all:'#vAll', mine:'#vMine', progress:'#vProgress', study:'#vStudy' };
+  ['#vHome','#vAll','#vMine','#vProgress','#vStudy'].forEach(s => $(s).hidden = s !== map[view]);
+  setNav(view === 'all' ? 'home' : view === 'study' ? 'mine' : view);
+  if (view === 'home') renderHome();
+  if (view === 'all') renderAll();
+  if (view === 'mine') renderMine();
+  if (view === 'progress') renderProgress();
+  if (view !== 'study') { audio.pause(); stopAt = null; }
+  $('#menu').hidden = true;
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.nav button').forEach(b => b.onclick = () => go(b.dataset.nav));
+$('#moreBtn').onclick = () => go('all');
+$('#avatar').onclick = e => { e.stopPropagation(); $('#menu').hidden = !$('#menu').hidden; };
+document.addEventListener('click', e => {
+  if (!e.target.closest('.avatarWrap')) $('#menu').hidden = true;
+  if (!$('#pop').hidden && !e.target.closest('#pop') && !e.target.closest('.w')) $('#pop').hidden = true;
+});
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = async () => {
+  const m = b.dataset.m;
+  if (m === 'logout') { await sb.auth.signOut(); location.reload(); return; }
+  toast('该功能即将开放');
+  $('#menu').hidden = true;
+});
+
+// ====== 我的内容 ======
+function renderMine(){
+  renderTabsCounts();
+  if (!$('#vocabPane').hidden) renderVocab();
   $('#catChips').innerHTML = ['全部', ...db.categories].map(c =>
     `<button class="${db.curCat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const list = db.materials.filter(m => db.curCat === '全部' || m.category === db.curCat);
   $('#matList').innerHTML = list.length ? list.map(m => {
     const p = db.progress[m.id]?.idx || 0;
-    return `<div class="card">
+    return `<div class="mcard">
       <div><h3>${esc(m.title)}</h3>
-      <div class="muted">${esc(m.category)} · ${m.sentences.length} 句 · 学到第 ${Math.min(p+1, m.sentences.length)} 句 · ${m.hasAudio?'已有音频':'未上传音频'}</div></div>
+      <div class="muted">${esc(m.category)} · ${m.sentences.length} 句 · ${m.hasAudio ? '已有音频' : '未上传音频'}</div></div>
       <div class="row"><button class="primary" data-study="${m.id}">学习</button><button class="danger" data-del="${m.id}">删除</button></div>
     </div>`;
   }).join('') : '<p class="muted">这个分类下还没有语料，点击"+ 新语料"添加。</p>';
-  updateVocabCount();
 }
-$('#catChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; db.curCat = b.dataset.c; save(); renderLib(); });
+function renderTabsCounts(){ $('#vocabCount').textContent = db.vocab.length ? `(${db.vocab.length})` : ''; }
+$('#tabMat').onclick = () => { $('#matPane').hidden = false; $('#vocabPane').hidden = true; $('#tabMat').className = 'on'; $('#tabVocab').className = ''; };
+$('#tabVocab').onclick = () => { $('#matPane').hidden = true; $('#vocabPane').hidden = false; $('#tabVocab').className = 'on'; $('#tabMat').className = ''; renderVocab(); };
+$('#catChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; db.curCat = b.dataset.c; save(); renderMine(); });
 $('#matList').addEventListener('click', async e => {
   const s = e.target.closest('[data-study]'), d = e.target.closest('[data-del]');
   if (s) return openStudy(s.dataset.study);
@@ -373,10 +625,11 @@ $('#matList').addEventListener('click', async e => {
     const id = d.dataset.del;
     db.materials = db.materials.filter(m => m.id !== id); delete db.progress[id];
     await sb.storage.from('audio').remove([`${user.id}/${id}`]);
-    save(); renderLib();
+    save(); renderMine();
   }
 });
-// ====== 管理分类（弹窗列表） ======
+
+// 管理分类
 let catDraft = [];
 function drawCatRows(){
   $('#catRows').innerHTML = catDraft.map((r, i) =>
@@ -385,48 +638,36 @@ function drawCatRows(){
       <button class="danger" data-rm="${i}">删除</button>
     </div>`).join('');
 }
-$('#manageCat').onclick = () => {
-  catDraft = db.categories.map(c => ({ orig: c, name: c }));
-  drawCatRows();
-  $('#catDlg').showModal();
-};
+$('#manageCat').onclick = () => { catDraft = db.categories.map(c => ({ orig: c, name: c })); drawCatRows(); $('#catDlg').showModal(); };
 $('#addCatRow').onclick = () => { catDraft.push({ orig: null, name: '' }); drawCatRows(); };
-$('#catRows').addEventListener('input', e => {
-  if (e.target.matches('input')) catDraft[Number(e.target.dataset.i)].name = e.target.value;
-});
-$('#catRows').addEventListener('click', e => {
-  const b = e.target.closest('[data-rm]'); if (!b) return;
-  catDraft.splice(Number(b.dataset.rm), 1); drawCatRows();
-});
+$('#catRows').addEventListener('input', e => { if (e.target.matches('input')) catDraft[Number(e.target.dataset.i)].name = e.target.value; });
+$('#catRows').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; catDraft.splice(Number(b.dataset.rm), 1); drawCatRows(); });
 $('#catCancel').onclick = () => $('#catDlg').close();
 $('#catSave').onclick = () => {
   const rows = catDraft.map(r => ({ ...r, name: r.name.trim() }));
   if (!rows.length) return toast('至少保留一个分类');
   if (rows.some(r => !r.name)) return toast('分类名称不能为空');
   if (new Set(rows.map(r => r.name)).size !== rows.length) return toast('分类名称不能重复');
-
-  // 原有分类改名的对照表；被删除的分类
   const map = new Map(rows.filter(r => r.orig).map(r => [r.orig, r.name]));
   const removed = db.categories.filter(c => !map.has(c));
-
   db.materials.forEach(m => {
-    if (removed.includes(m.category)) m.category = rows[0].name; // 被删分类的语料移到第一个分类
-    else if (map.has(m.category)) m.category = map.get(m.category); // 改名
+    if (removed.includes(m.category)) m.category = rows[0].name;
+    else if (map.has(m.category)) m.category = map.get(m.category);
   });
   db.categories = rows.map(r => r.name);
   db.curCat = map.get(db.curCat) || '全部';
-
-  save(); renderLib(); $('#catDlg').close(); toast('分类已保存');
+  save(); renderMine(); $('#catDlg').close(); toast('分类已保存');
 };
 
-// ====== 新增语料 ======
+// 新增语料
 $('#addMat').onclick = () => {
   $('#mCat').innerHTML = db.categories.map(c => `<option ${c===db.curCat?'selected':''}>${esc(c)}</option>`).join('');
   $('#mTitle').value = ''; $('#mText').value = ''; $('#mAudio').value = '';
+  $('#dropZone').textContent = '把音频文件拖到这里，或点击选择';
   $('#matDlg').showModal();
 };
-  const dz = $('#dropZone');
-dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = 'var(--blue)'; });
+const dz = $('#dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = 'var(--p)'; });
 dz.addEventListener('dragleave', () => dz.style.borderColor = '');
 dz.addEventListener('drop', e => {
   e.preventDefault(); dz.style.borderColor = '';
@@ -446,8 +687,50 @@ $('#matForm').addEventListener('submit', async e => {
     if (error) return toast('音频上传失败：' + error.message);
   }
   db.materials.push({ id, title: $('#mTitle').value.trim() || '未命名', category: $('#mCat').value, hasAudio: !!file, sentences });
-  $('#matDlg').close(); save(); renderLib(); toast('已添加');
+  $('#matDlg').close(); save(); renderMine(); toast('已添加');
 });
+
+// ====== 收藏单词 ======
+function renderVocab(){
+  const q = $('#vocabSearch').value.trim().toLowerCase();
+  const list = db.vocab.filter(v => !q || v.word.includes(q) || (v.meaning || '').toLowerCase().includes(q)).sort((a,b) => b.created - a.created);
+  const titleOf = id => db.materials.find(m => m.id === id)?.title || '（已删除的语料）';
+  $('#vocabList').innerHTML = list.length ? list.map(v => `
+    <div class="mcard">
+      <div style="flex:1;min-width:220px">
+        <h3>${esc(v.display || v.word)}</h3>
+        <div>${esc(v.meaning || '（暂无释义）')}</div>
+        <div class="muted" style="margin-top:4px">${esc(v.sentence)}</div>
+        <div class="muted">来自：${esc(titleOf(v.mid))}</div>
+      </div>
+      <button class="danger" data-vdel="${v.id}">删除</button>
+    </div>`).join('') : '<p class="muted">还没有收藏的单词。在学习页点击单词即可收藏。</p>';
+}
+$('#vocabSearch').addEventListener('input', renderVocab);
+$('#vocabList').addEventListener('click', e => {
+  const b = e.target.closest('[data-vdel]'); if (!b) return;
+  db.vocab = db.vocab.filter(v => v.id !== b.dataset.vdel); save(); renderVocab(); renderTabsCounts();
+});
+$('#copyVocab').onclick = async () => {
+  const txt = db.vocab.map(v => `${v.display || v.word}\t${v.meaning || ''}\t${v.sentence}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); toast('已复制'); } catch (e) { toast('复制失败'); }
+};
+
+// ====== 学习进度 ======
+function renderProgress(){
+  $('#progList').innerHTML = db.materials.length ? db.materials.map(m => {
+    const idx = db.progress[m.id]?.idx || 0, total = m.sentences.length || 1;
+    const pct = Math.round(((idx + 1) / total) * 100);
+    return `<div class="mcard">
+      <div style="flex:1;min-width:220px"><h3>${esc(m.title)}</h3>
+        <div class="muted">已学到第 ${Math.min(idx+1,total)} / ${total} 句 · ${pct}%</div>
+        <div class="pbar"><i style="width:${pct}%"></i></div>
+      </div>
+      <button class="primary" data-study="${m.id}">继续学习</button>
+    </div>`;
+  }).join('') : '<p class="muted">还没有学习记录，先去"我的内容"添加语料吧。</p>';
+}
+$('#progList').addEventListener('click', e => { const s = e.target.closest('[data-study]'); if (s) openStudy(s.dataset.study); });
 
 // ====== 学习页 ======
 const audio = $('#audio');
@@ -462,9 +745,7 @@ async function setAudio(){
   if (error || !data) { audio.removeAttribute('src'); audio.load(); $('#audioTip').textContent = '还没有音频，请先上传'; return; }
   audio.src = data.signedUrl; $('#audioTip').textContent = '';
 }
-audio.addEventListener('loadedmetadata', () => {
-  $('#seek').max = audio.duration; $('#dur').textContent = fmt(audio.duration); renderTicks();
-});
+audio.addEventListener('loadedmetadata', () => { $('#seek').max = audio.duration; $('#dur').textContent = fmt(audio.duration); renderTicks(); });
 function renderTicks(){
   const d = audio.duration; if (!isFinite(d)) return;
   $('#ticks').innerHTML = sents().map((s, i) => `<span class="tick" style="left:${(s.start/d*100).toFixed(3)}%" title="第 ${i+1} 句"></span>`).join('');
@@ -478,7 +759,6 @@ audio.addEventListener('timeupdate', () => {
 });
 audio.addEventListener('play', () => $('#playBtn').textContent = '❚❚');
 audio.addEventListener('pause', () => $('#playBtn').textContent = '▶');
-
 const seekEl = $('#seek');
 seekEl.addEventListener('pointerdown', () => dragging = true);
 seekEl.addEventListener('pointerup', () => dragging = false);
@@ -516,10 +796,7 @@ function renderSents(){
     <div class="sent" data-i="${i}">
       <div class="line">
         <span class="t">${fmt(s.start)}</span>
-        <span class="tx">${s.text.split(/([A-Za-z][A-Za-z'’-]*)/).map((p, j) => {
-          if (j % 2 === 0) return esc(p);
-          return `<span class="w ${fav.has(wkey(p))?'fav':''}" data-w="${esc(p)}">${esc(p)}</span>`;
-        }).join('')}</span>
+        <span class="tx">${s.text.split(/([A-Za-z][A-Za-z'’-]*)/).map((p, j) => j % 2 === 0 ? esc(p) : `<span class="w ${fav.has(wkey(p))?'fav':''}" data-w="${esc(p)}">${esc(p)}</span>`).join('')}</span>
       </div>
       <textarea class="note" data-n="${i}" rows="1" placeholder="在这句下面写批注、句型、心得…">${esc(s.note || '')}</textarea>
     </div>`).join('');
@@ -530,14 +807,10 @@ function renderSents(){
 function highlight(scroll){
   document.querySelectorAll('.sent').forEach((el, i) => el.classList.toggle('on', i === sIdx));
   $('#sentInfo').textContent = sents().length ? `第 ${sIdx+1} / ${sents().length} 句` : '';
-  if (scroll) {
-    const el = document.querySelector(`.sent[data-i="${sIdx}"]`);
-    if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }
+  if (scroll) { const el = document.querySelector(`.sent[data-i="${sIdx}"]`); if (el) el.scrollIntoView({ block:'center', behavior:'smooth' }); }
 }
 function saveProgress(){ db.progress[cur.mid] = { idx: sIdx }; save(); }
 
-// 点击句子播放；点击单词查翻译；批注框不触发播放
 $('#sents').addEventListener('click', e => {
   if (e.target.closest('textarea')) return;
   const row = e.target.closest('.sent'); if (!row) return;
@@ -549,8 +822,6 @@ $('#sents').addEventListener('input', e => {
   if (!e.target.matches('textarea.note')) return;
   sents()[Number(e.target.dataset.n)].note = e.target.value; save();
 });
-
-// 整篇复制：文本 + 批注
 $('#copyAll').onclick = async () => {
   const txt = sents().map(s => s.note ? `${s.text}\n批注：${s.note}` : s.text).join('\n\n');
   try { await navigator.clipboard.writeText(txt); toast('已复制全部文本，可粘贴给 AI 分析'); }
@@ -577,9 +848,8 @@ async function openPop(el, word, i){
   refreshFav();
   const r = el.getBoundingClientRect();
   const pop = $('#pop'); pop.hidden = false;
-  const left = Math.min(Math.max(8, r.left), window.innerWidth - 276);
-  const top = r.bottom + 8 + 150 > window.innerHeight ? Math.max(8, r.top - 170) : r.bottom + 8;
-  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  pop.style.left = Math.min(Math.max(8, r.left), window.innerWidth - 276) + 'px';
+  pop.style.top = (r.bottom + 8 + 150 > window.innerHeight ? Math.max(8, r.top - 170) : r.bottom + 8) + 'px';
   $('#popMean').textContent = '翻译中…';
   const t = await getTrans(word);
   $('#popMean').textContent = t || '暂时无法翻译，可点击"查词典"';
@@ -589,15 +859,12 @@ function refreshFav(){
   $('#popFav').textContent = on ? '★ 已收藏' : '☆ 收藏';
   $('#popFav').classList.toggle('on', on);
 }
-$('#popFav').onclick = async () => {
+$('#popFav').onclick = () => {
   const idx = db.vocab.findIndex(v => v.mid === cur.mid && v.word === popKey);
   if (idx >= 0) db.vocab.splice(idx, 1);
-  else db.vocab.push({ id: 'v' + Date.now(), word: popKey, display: popDisplay, meaning: db.dict[popKey] || '', mid: cur.mid, sentence: popSentence, created: Date.now() });
-  save(); refreshFav(); renderSents(); updateVocabCount();
+  else db.vocab.push({ id:'v'+Date.now(), word:popKey, display:popDisplay, meaning:db.dict[popKey] || '', mid:cur.mid, sentence:popSentence, created:Date.now() });
+  save(); refreshFav(); renderSents(); renderTabsCounts();
 };
-document.addEventListener('click', e => {
-  if (!$('#pop').hidden && !e.target.closest('#pop') && !e.target.closest('.w')) $('#pop').hidden = true;
-});
 
 $('#audioFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -609,148 +876,14 @@ $('#audioFile').addEventListener('change', async e => {
 async function openStudy(mid){
   cur = { mid }; sIdx = db.progress[mid]?.idx || 0; stopAt = null; loopDone = 0;
   $('#pop').hidden = true;
-  renderSents(); show('study'); await setAudio();
+  ['#vHome','#vAll','#vMine','#vProgress'].forEach(s => $(s).hidden = true);
+  $('#vStudy').hidden = false; setNav('mine');
+  renderSents(); await setAudio(); window.scrollTo(0, 0);
 }
+$('#backMine').onclick = () => go('mine');
 
-// ====== 收藏单词 ======
-function renderVocab(){
-  const q = $('#vocabSearch').value.trim().toLowerCase();
-  const list = db.vocab
-    .filter(v => !q || v.word.includes(q) || (v.meaning || '').toLowerCase().includes(q))
-    .sort((a, b) => b.created - a.created);
-  const titleOf = id => db.materials.find(m => m.id === id)?.title || '（已删除的语料）';
-  $('#vocabList').innerHTML = list.length ? list.map(v => `
-    <div class="card">
-      <div style="flex:1;min-width:220px">
-        <h3>${esc(v.display || v.word)}</h3>
-        <div>${esc(v.meaning || '（暂无释义）')}</div>
-        <div class="muted" style="margin-top:4px">${esc(v.sentence)}</div>
-        <div class="muted">来自：${esc(titleOf(v.mid))}</div>
-      </div>
-      <button class="danger" data-vdel="${v.id}">删除</button>
-    </div>`).join('') : '<p class="muted">还没有收藏的单词。在学习页点击单词即可收藏。</p>';
-}
-function updateVocabCount(){ $('#vocabCount').textContent = db && db.vocab.length ? `(${db.vocab.length})` : ''; }
-$('#vocabList').addEventListener('click', e => {
-  const b = e.target.closest('[data-vdel]'); if (!b) return;
-  db.vocab = db.vocab.filter(v => v.id !== b.dataset.vdel); save(); renderVocab(); updateVocabCount();
-});
-$('#vocabSearch').addEventListener('input', renderVocab);
-$('#copyVocab').onclick = async () => {
-  const txt = db.vocab.map(v => `${v.display || v.word}\t${v.meaning || ''}\t${v.sentence}`).join('\n');
-  try { await navigator.clipboard.writeText(txt); toast('已复制'); } catch (e) { toast('复制失败'); }
-};
-
-// ====== 视图切换 ======
-function show(v){
-  $('#libView').hidden = v !== 'lib';
-  $('#studyView').hidden = v !== 'study';
-  $('#vocabView').hidden = v !== 'vocab';
-  if (v === 'lib') { audio.pause(); stopAt = null; renderLib(); }
-  if (v === 'vocab') renderVocab();
-  window.scrollTo(0, 0);
-}
-$('#goLib').onclick = () => show('lib');
-$('#backLib').onclick = () => show('lib');
-$('#backLib2').onclick = () => show('lib');
-$('#goVocab').onclick = () => show('vocab');
-// ====== 忘记密码 ======
-
-$('#forgot').onclick = async e => {
-  e.preventDefault();
-  const email = $('#email').value.trim();
-  if (!email) return showAuth('请先在上方邮箱框输入注册时的邮箱');
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-  showAuth(error ? '发送失败：' + error.message : '重置邮件已发送，请到邮箱点击链接');
-};
-sb.auth.onAuthStateChange((event) => {
-  if (event === 'PASSWORD_RECOVERY') showRecovery();
-});
-$('#savePwd').onclick = async () => {
-  const p = $('#newPwdInput').value;
-  if (p.length < 6) return showAuth('密码至少 6 位');
-  const { error } = await sb.auth.updateUser({ password: p });
-  if (error) return showAuth('保存失败：' + error.message);
-  alert('密码已更新，请用新密码登录');
-  location.href = location.origin + location.pathname;
-};
-  // ====== 登录 / 注册（新版界面） ======
-const REDIRECT = location.origin + location.pathname;
-const REMEMBER_KEY = 'listen-remember-email';
-let mode = 'login', regEmail = '';
-
-function renderMode(){
-  const reg = mode === 'reg';
-  $('#authTitle').textContent = reg ? '创建账号' : '欢迎登录';
-  $('#pwd2Box').hidden = !reg;
-  $('#loginOpts').hidden = reg;
-  $('#mainBtn').textContent = reg ? '注册' : '登录';
-  $('#switchText').textContent = reg ? '已有账号？' : '还没有账号？';
-  $('#toggleMode').textContent = reg ? '登录' : '注册';
-  $('#authMsg').textContent = '';
-}
-function showRecovery(){
-  $('#auth').hidden = false; $('#app').hidden = true;
-  $('#loginCard').hidden = true; $('#newPwd').hidden = false;
-}
-function rememberAccount(acc){
-  if ($('#remember').checked) localStorage.setItem(REMEMBER_KEY, acc);
-  else localStorage.removeItem(REMEMBER_KEY);
-}
-
-$('#toggleMode').onclick = e => { e.preventDefault(); mode = mode === 'login' ? 'reg' : 'login'; renderMode(); };
-
-$('#togglePwd').onclick = () => {
-  const p = $('#pwd'), show = p.type === 'password';
-  p.type = show ? 'text' : 'password';
-  $('#togglePwd').textContent = show ? '隐藏' : '显示';
-};
-
-$('#showPolicy').onclick = e => { e.preventDefault(); $('#policyDlg').showModal(); };
-$('#closePolicy').onclick = () => $('#policyDlg').close();
-
-$('#mainBtn').onclick = async () => {
-  if (!$('#agree').checked) return showAuth('请先阅读并勾选同意隐私政策');
-  const acc = $('#acc').value.trim(), pw = $('#pwd').value;
-  if (!/^\S+@\S+\.\S+$/.test(acc)) return showAuth('请输入正确的邮箱');
-  if (pw.length < 6) return showAuth('密码至少 6 位');
-
-  if (mode === 'login') {
-    const { data, error } = await sb.auth.signInWithPassword({ email: acc, password: pw });
-    if (error) return showAuth('登录失败：' + error.message);
-    rememberAccount(acc);
-    enter(data.user);
-  } else {
-    if (pw !== $('#pwd2').value) return showAuth('两次输入的密码不一致');
-    const { data, error } = await sb.auth.signUp({ email: acc, password: pw, options: { emailRedirectTo: REDIRECT } });
-    if (error) return showAuth('注册失败：' + error.message);
-    if (data.session) return enter(data.user);
-    regEmail = acc;
-    showAuth(`确认邮件已发送到 ${acc}，请打开邮件点击链接，确认后即可登录。`);
-  }
-};
-
-$('#forgot').onclick = async e => {
-  e.preventDefault();
-  const acc = $('#acc').value.trim();
-  if (!acc) return showAuth('请先在上方输入注册时的邮箱');
-  const { error } = await sb.auth.resetPasswordForEmail(acc, { redirectTo: REDIRECT });
-  showAuth(error ? '发送失败：' + error.message : '重置邮件已发送，请到邮箱点击链接');
-};
-
-$('#savePwd').onclick = async () => {
-  const p = $('#newPwdInput').value;
-  if (p.length < 6) return showAuth('密码至少 6 位');
-  const { error } = await sb.auth.updateUser({ password: p });
-  if (error) return showAuth('保存失败：' + error.message);
-  alert('密码已更新，请用新密码登录');
-  location.href = REDIRECT;
-};
-
-sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showRecovery(); });
-
-// 页面加载：恢复上次记住的账号，并显示登录界面
-renderMode();
+// ====== 启动 ======
+mode = 'login'; renderMode();
 $('#acc').value = localStorage.getItem(REMEMBER_KEY) || '';
 $('#remember').checked = !!$('#acc').value;
 checkSession();
