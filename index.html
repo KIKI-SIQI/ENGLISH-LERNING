@@ -405,10 +405,7 @@ const sb = supabase.createClient(CONFIG.url, CONFIG.key);
 
 // ====== 品牌 ======
 const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="3" y="11" width="3.5" height="10" rx="1.75" fill="url(#lg)"/><rect x="9.5" y="6" width="3.5" height="20" rx="1.75" fill="url(#lg)"/><rect x="16" y="9" width="3.5" height="14" rx="1.75" fill="url(#lg)"/><rect x="22.5" y="4" width="3.5" height="24" rx="1.75" fill="url(#lg)"/></svg>`;
-$('#logoAuth') && 0;
-document.getElementById('logoAuth').innerHTML = LOGO;
-document.getElementById('logoTop').innerHTML = LOGO;
-document.getElementById('logoFoot').innerHTML = LOGO;
+
 
 // ====== 首页数据（示例，替换为真实数据） ======
 const CATALOG = [
@@ -454,6 +451,9 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = s => { s = Math.max(0, s); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
 const wkey = w => w.toLowerCase().replace(/[^a-z']/g, '');
+  document.getElementById('logoAuth').innerHTML = LOGO;
+document.getElementById('logoTop').innerHTML = LOGO;
+document.getElementById('logoFoot').innerHTML = LOGO;
 let toastT;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000); }
 
