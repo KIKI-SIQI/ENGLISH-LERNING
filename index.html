@@ -319,69 +319,7 @@ async function checkSession(){
 }
 
 $('#signOut').onclick = async () => { await sb.auth.signOut(); location.reload(); };
-// ====== 登录 / 注册 / 忘记密码 ======
-const REDIRECT = location.origin + location.pathname;
-let regEmail = '';
-function showPanel(name){
-  $('#loginBox').hidden = name !== 'login';
-  $('#regBox').hidden = name !== 'reg';
-  $('#newPwd').hidden = name !== 'recovery';
-  $('#tabs').hidden = name === 'recovery';
-  $('#tabLogin').className = name === 'login' ? 'primary' : '';
-  $('#tabReg').className = name === 'reg' ? 'primary' : '';
-  $('#authMsg').textContent = '';
-}
-function showRecovery(){ $('#auth').hidden = false; $('#app').hidden = true; showPanel('recovery'); }
-$('#tabLogin').onclick = () => showPanel('login');
-$('#tabReg').onclick = () => showPanel('reg');
 
-// 登录
-$('#signIn').onclick = async () => {
-  const { data, error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#pwd').value });
-  if (error) return showAuth('登录失败：' + error.message);
-  enter(data.user);
-};
-
-// 注册：提交后发送确认邮件
-$('#regSubmit').onclick = async () => {
-  const email = $('#rEmail').value.trim(), p1 = $('#rPwd').value, p2 = $('#rPwd2').value;
-  if (!email) return showAuth('请输入邮箱');
-  if (p1.length < 6) return showAuth('密码至少 6 位');
-  if (p1 !== p2) return showAuth('两次输入的密码不一致');
-  const { data, error } = await sb.auth.signUp({ email, password: p1, options: { emailRedirectTo: REDIRECT } });
-  if (error) return showAuth('注册失败：' + error.message);
-  if (data.session) return enter(data.user);
-  regEmail = email;
-  showAuth(`确认邮件已发送到 ${email}，请打开邮件点击链接。确认成功后会自动进入网站。`);
-};
-
-// 重新发送确认邮件
-$('#resend').onclick = async e => {
-  e.preventDefault();
-  const email = regEmail || $('#rEmail').value.trim();
-  if (!email) return showAuth('请先填写邮箱并提交注册');
-  const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: REDIRECT } });
-  showAuth(error ? '发送失败：' + error.message : '确认邮件已重新发送，请查收');
-};
-
-// 忘记密码
-$('#forgot').onclick = async e => {
-  e.preventDefault();
-  const email = $('#email').value.trim();
-  if (!email) return showAuth('请先在登录框输入邮箱');
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT });
-  showAuth(error ? '发送失败：' + error.message : '重置邮件已发送，请到邮箱点击链接');
-};
-
-// 设置新密码
-$('#savePwd').onclick = async () => {
-  const p = $('#newPwdInput').value;
-  if (p.length < 6) return showAuth('密码至少 6 位');
-  const { error } = await sb.auth.updateUser({ password: p });
-  if (error) return showAuth('保存失败：' + error.message);
-  alert('密码已更新，请用新密码登录');
-  location.href = REDIRECT;
-};
 sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showRecovery(); });
 function save(){
   if (!loaded) return;
@@ -716,6 +654,85 @@ $('#savePwd').onclick = async () => {
   alert('密码已更新，请用新密码登录');
   location.href = location.origin + location.pathname;
 };
+  // ====== 登录 / 注册（新版界面） ======
+const REDIRECT = location.origin + location.pathname;
+const REMEMBER_KEY = 'listen-remember-email';
+let mode = 'login', regEmail = '';
+
+function renderMode(){
+  const reg = mode === 'reg';
+  $('#authTitle').textContent = reg ? '创建账号' : '欢迎登录';
+  $('#pwd2Box').hidden = !reg;
+  $('#loginOpts').hidden = reg;
+  $('#mainBtn').textContent = reg ? '注册' : '登录';
+  $('#switchText').textContent = reg ? '已有账号？' : '还没有账号？';
+  $('#toggleMode').textContent = reg ? '登录' : '注册';
+  $('#authMsg').textContent = '';
+}
+function showRecovery(){
+  $('#auth').hidden = false; $('#app').hidden = true;
+  $('#loginCard').hidden = true; $('#newPwd').hidden = false;
+}
+function rememberAccount(acc){
+  if ($('#remember').checked) localStorage.setItem(REMEMBER_KEY, acc);
+  else localStorage.removeItem(REMEMBER_KEY);
+}
+
+$('#toggleMode').onclick = e => { e.preventDefault(); mode = mode === 'login' ? 'reg' : 'login'; renderMode(); };
+
+$('#togglePwd').onclick = () => {
+  const p = $('#pwd'), show = p.type === 'password';
+  p.type = show ? 'text' : 'password';
+  $('#togglePwd').textContent = show ? '隐藏' : '显示';
+};
+
+$('#showPolicy').onclick = e => { e.preventDefault(); $('#policyDlg').showModal(); };
+$('#closePolicy').onclick = () => $('#policyDlg').close();
+
+$('#mainBtn').onclick = async () => {
+  if (!$('#agree').checked) return showAuth('请先阅读并勾选同意隐私政策');
+  const acc = $('#acc').value.trim(), pw = $('#pwd').value;
+  if (!/^\S+@\S+\.\S+$/.test(acc)) return showAuth('请输入正确的邮箱');
+  if (pw.length < 6) return showAuth('密码至少 6 位');
+
+  if (mode === 'login') {
+    const { data, error } = await sb.auth.signInWithPassword({ email: acc, password: pw });
+    if (error) return showAuth('登录失败：' + error.message);
+    rememberAccount(acc);
+    enter(data.user);
+  } else {
+    if (pw !== $('#pwd2').value) return showAuth('两次输入的密码不一致');
+    const { data, error } = await sb.auth.signUp({ email: acc, password: pw, options: { emailRedirectTo: REDIRECT } });
+    if (error) return showAuth('注册失败：' + error.message);
+    if (data.session) return enter(data.user);
+    regEmail = acc;
+    showAuth(`确认邮件已发送到 ${acc}，请打开邮件点击链接，确认后即可登录。`);
+  }
+};
+
+$('#forgot').onclick = async e => {
+  e.preventDefault();
+  const acc = $('#acc').value.trim();
+  if (!acc) return showAuth('请先在上方输入注册时的邮箱');
+  const { error } = await sb.auth.resetPasswordForEmail(acc, { redirectTo: REDIRECT });
+  showAuth(error ? '发送失败：' + error.message : '重置邮件已发送，请到邮箱点击链接');
+};
+
+$('#savePwd').onclick = async () => {
+  const p = $('#newPwdInput').value;
+  if (p.length < 6) return showAuth('密码至少 6 位');
+  const { error } = await sb.auth.updateUser({ password: p });
+  if (error) return showAuth('保存失败：' + error.message);
+  alert('密码已更新，请用新密码登录');
+  location.href = REDIRECT;
+};
+
+sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showRecovery(); });
+
+// 页面加载：恢复上次记住的账号，并显示登录界面
+renderMode();
+$('#acc').value = localStorage.getItem(REMEMBER_KEY) || '';
+$('#remember').checked = !!$('#acc').value;
 checkSession();
 </script>
 </body>
