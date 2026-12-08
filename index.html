@@ -6,10 +6,25 @@
 <title>听力派</title>
 <style>
 :root{
-  --p:#4F46E5; --p2:#7C3AED; --p3:#6366F1; --p4:#A5B4FC;
-  --soft:#EEF2FF; --soft2:#E0E7FF; --dark:#312E81;
-  --text:#1F2937; --muted:#6B7280; --line:#E5E7EB; --bg:#FFFFFF; --surface:#FFFFFF;
-  --fav:#FDE68A; --blue:var(--p); color-scheme:light;
+  --p:#4F46E5; --p2:#6366F1; --p3:#818CF8; --p4:#C7D2FE;
+  --soft:#EEF2FF; --soft2:#E0E7FF; --dark:#1E1B4B;
+  --text:#1F2937; --muted:#6B7280; --line:#E5E7EB;
+  --bg:#FFFFFF; --surface:#FFFFFF; --fav:#F59E0B; --r:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --p:#818CF8; --p2:#A5B4FC; --p3:#818CF8; --p4:#3730A3;
+    --soft:#1E2140; --soft2:#2A2F5A; --dark:#E0E7FF;
+    --text:#E5E7EB; --muted:#9CA3AF; --line:#2A2F3B;
+    --bg:#0F1117; --surface:#171A23; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --p:#818CF8; --p2:#A5B4FC; --p3:#818CF8; --p4:#3730A3;
+  --soft:#1E2140; --soft2:#2A2F5A; --dark:#E0E7FF;
+  --text:#E5E7EB; --muted:#9CA3AF; --line:#2A2F3B;
+  --bg:#0F1117; --surface:#171A23; color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -17,55 +32,79 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system
 button,select,input,textarea,a{font:inherit}
 button{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:36px}
 button:disabled{opacity:.5;cursor:not-allowed}
-button.primary{background:linear-gradient(90deg,var(--p),var(--p2));border-color:transparent;color:#fff}
+button.primary{background:var(--p);border-color:var(--p);color:#fff}
 button.ghost{background:transparent;border-color:transparent;color:var(--p)}
 button.danger{color:#DC2626}
-button.on{background:var(--p);color:#fff;border-color:var(--p)}
-input,select,textarea{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--p4);border-color:var(--p3)}
 textarea{resize:vertical}
 a{color:var(--p);text-decoration:none}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .between{justify-content:space-between}
+.grow{flex:1;min-width:0}
 .muted{color:var(--muted);font-size:13px}
+.small{font-size:12px}
 .lbl{font-size:13px;color:var(--muted)}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.sect{margin:18px 0}
+.sect h4{margin:0 0 8px;font-size:14px;color:var(--dark)}
+.sect input,.sect select{margin-bottom:6px}
 
-/* 顶部导航 */
-.top{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(90deg,#EEF2FF,#F3E8FF);border-bottom:1px solid var(--soft2)}
+/* 顶部 */
+.top{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--soft);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--dark);white-space:nowrap}
 .nav{display:flex;gap:6px;margin:0 auto}
 .nav button{background:transparent;border:none;color:var(--dark);font-weight:500;padding:8px 14px;border-radius:999px;min-height:auto}
-.nav button.active{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(79,70,229,.15)}
+.nav button.active{background:var(--surface);color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .avatarWrap{position:relative}
-#avatar{width:40px;height:40px;border-radius:50%;padding:0;border:2px solid #fff;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font-weight:600;min-height:auto}
-#menu{position:absolute;right:0;top:50px;width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(79,70,229,.15);padding:8px;z-index:20}
+#avatar{width:40px;height:40px;border-radius:50%;padding:0;border:2px solid var(--surface);background:var(--p);color:#fff;font-weight:600;min-height:auto;background-size:cover;background-position:center}
+#menu{position:absolute;right:0;top:50px;width:200px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:8px;z-index:20}
 #menu .mhead{padding:8px 10px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:6px;word-break:break-all}
 #menu button{display:block;width:100%;text-align:left;border:none;border-radius:8px;background:none;padding:9px 10px;min-height:auto}
 #menu button:hover{background:var(--soft)}
 
 main{max-width:1200px;margin:0 auto;padding:24px 20px 40px;min-height:60vh}
-.sec-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px;gap:12px;flex-wrap:wrap}
 .sec-head h2{margin:0;font-size:20px;color:var(--dark)}
 
-/* 课程卡片 */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:0 10px 24px rgba(79,70,229,.14);transform:translateY(-2px)}
-.cover{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px}
-.badge{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--p);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+/* 语料广场：搜索、标签、筛选 */
+.slogan{font-size:20px;color:var(--dark);margin:4px 0 14px;font-weight:600}
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--surface);margin-bottom:14px}
+.search:focus-within{border-color:var(--p3);box-shadow:0 0 0 3px var(--soft2)}
+.search input{border:none;padding:0;background:transparent;outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border-radius:999px;padding:6px 14px;min-height:34px;font-size:14px}
+.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.dd{position:relative}
+.ddbtn{border-radius:999px;padding:6px 12px;font-size:13px;min-height:32px}
+.ddbtn b{font-weight:600}
+.car{color:var(--muted);margin-left:2px}
+.ddmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:15;min-width:170px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px}
+.ddmenu button{display:block;width:100%;text-align:left;border:none;background:none;border-radius:8px;padding:8px 10px;min-height:auto}
+.ddmenu button:hover{background:var(--soft)}
+.ddmenu button.sel{color:var(--p);font-weight:600}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .2s}
+.card:hover{box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.cover{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff}
+.badge{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:var(--p);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
 .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .ctitle{font-weight:600;font-size:16px;margin:0;color:var(--text)}
 .cauthor{font-size:13px;color:var(--muted)}
 .cmeta{font-size:13px;color:var(--muted)}
-.cfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px}
-.price{font-size:18px;font-weight:700;color:#DC2626}
+.cfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;gap:8px}
+.price{font-size:16px;font-weight:700;color:#DC2626}
 .price.free{color:#059669}
+.iconbtn{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;color:var(--muted)}
+.iconbtn.on{color:var(--fav)}
 
-/* 成就 + 页脚 */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0 0}
-.stat{background:linear-gradient(135deg,var(--soft),#F5F3FF);border-radius:16px;padding:20px;text-align:center}
+/* 统计、页脚 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
 .stat b{display:block;font-size:28px;color:var(--p)}
 .stat span{color:var(--muted);font-size:14px}
 footer{background:var(--dark);color:#C7D2FE;margin-top:40px;padding:36px 24px 24px}
@@ -73,12 +112,19 @@ footer{background:var(--dark);color:#C7D2FE;margin-top:40px;padding:36px 24px 24
 footer h4{color:#fff;margin:0 0 10px;font-size:15px}
 footer ul{list-style:none;padding:0;margin:0}
 footer li{margin:6px 0;font-size:14px}
-footer .slogan{font-size:13px;color:#A5B4FC;margin-top:6px}
+footer .slog{font-size:13px;color:#A5B4FC;margin-top:6px}
 .fbottom{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:12px;color:#A5B4FC}
+
+/* 我的内容 */
+.mcard{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.mcard h3{margin:0 0 4px;font-size:16px}
+.pbar{height:6px;background:var(--soft2);border-radius:999px;overflow:hidden;margin:8px 0 4px;width:240px;max-width:100%}
+.pbar i{display:block;height:100%;background:var(--p)}
+.empty{color:var(--muted);padding:24px 0}
 
 /* 学习页 */
 .study{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .player{position:sticky;top:84px}
 .bar{position:relative;margin:6px 0 2px}
 .bar input{padding:0;height:18px;accent-color:var(--p);cursor:pointer;border:none}
@@ -86,34 +132,71 @@ footer .slogan{font-size:13px;color:#A5B4FC;margin-top:6px}
 .tick{position:absolute;top:4px;width:2px;height:10px;background:var(--p3);opacity:.6;transform:translateX(-1px)}
 .times{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.big{width:60px;height:60px;border-radius:50%;font-size:20px;padding:0;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:none}
+.big{width:60px;height:60px;border-radius:50%;font-size:20px;padding:0;background:var(--p);color:#fff;border:none}
 .tbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .tbar strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dark)}
-.sent{padding:10px 12px;border-radius:12px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--p)}
+#sents.hide-orig .tx{display:none}
+#sents.hide-tr .trn{display:none}
+.sent{padding:10px 12px;border-radius:12px;border-bottom:1px solid var(--line);cursor:pointer}
 .sent .line{display:flex;gap:10px;align-items:flex-start}
 .sent .t{color:var(--muted);font-size:12px;min-width:44px;padding-top:4px;font-variant-numeric:tabular-nums}
 .sent .tx{flex:1;font-size:16px;line-height:1.8;transition:font-size .2s}
+.trn{margin:4px 0 0 54px;color:var(--muted);font-size:14px;min-height:0}
 .sent.on{background:var(--soft)}
 .sent.on .tx{font-size:21px;font-weight:500;line-height:1.7;color:var(--dark)}
 .sent.on .t{color:var(--p)}
 .w{cursor:pointer;border-radius:4px;padding:0 1px}
 .w:hover{background:var(--soft2)}
-.w.fav{background:var(--fav)}
-.note{margin:8px 0 0 54px;width:calc(100% - 54px);min-height:44px;font-size:14px;background:#fff}
+.w.fav{background:#FDE68A;color:#1F2937}
+.note{margin:8px 0 0 54px;width:calc(100% - 54px);min-height:44px;font-size:14px}
 .sent.on .note{min-height:60px}
 
-/* 弹窗、菜单 */
-#pop{position:fixed;z-index:30;width:260px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(79,70,229,.18)}
+/* 弹窗 */
+#pop{position:fixed;z-index:30;width:260px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
 #pop .word{font-size:20px;font-weight:600;color:var(--dark)}
 #pop .mean{margin:6px 0;min-height:24px}
-dialog{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(560px,92vw);padding:20px}
-dialog::backdrop{background:rgba(30,27,75,.35)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:9px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;font-size:14px;z-index:40}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(560px,94vw);max-height:88vh;overflow:auto;padding:20px}
+dialog::backdrop{background:rgba(15,17,23,.45)}
+.infogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.infogrid div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.infogrid span{display:block;font-size:12px;color:var(--muted)}
+.dcover{aspect-ratio:16/9;border-radius:12px;position:relative;margin-bottom:12px}
+.dtitle{margin:0 0 4px;font-size:20px;color:var(--dark)}
+.dintro{margin:10px 0}
+.mini{display:flex;gap:10px;flex-wrap:wrap}
+.minicard{flex:1;min-width:150px;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px}
+.minicard span{font-size:12px;color:var(--muted)}
+.avatarBig{width:64px;height:64px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;background-size:cover;background-position:center}
+.btnlike{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--surface)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:var(--surface);padding:9px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;font-size:14px;z-index:40}
 #toast.show{opacity:1}
 
+/* 进度页 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi b{display:flex;align-items:center;gap:6px;font-size:22px;color:var(--dark);margin-top:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.split .panel h4,.panel h4{margin:0 0 10px;font-size:15px;color:var(--dark)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--muted)}
+.bbar{width:100%;background:var(--p3);border-radius:6px 6px 0 0;min-height:3px}
+.heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;overflow-x:auto;padding-bottom:4px}
+.hc{width:12px;height:12px;border-radius:3px;display:inline-block;background:var(--soft2)}
+.hc.empty{background:transparent}
+.lv1{background:var(--p4)}
+.lv2{background:var(--p3)}
+.lv3{background:var(--p)}
+.lv4{background:#312E81}
+.legend{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;color:var(--muted)}
+.legend .hc{margin:0 2px}
+.kv{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+
 /* 登录 */
-#auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#EEF2FF,#F5F3FF)}
-.auth-card{width:100%;max-width:380px;background:#fff;border-radius:20px;padding:28px;box-shadow:0 12px 40px rgba(79,70,229,.12)}
+#auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--soft)}
+.auth-card{width:100%;max-width:380px;background:var(--surface);border-radius:20px;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,.08)}
 .auth-title{text-align:center;margin:12px 0 20px;font-weight:700;font-size:22px;color:var(--dark)}
 .pwd-wrap{position:relative}
 .pwd-wrap .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--muted);min-height:auto;padding:4px 8px}
@@ -127,27 +210,24 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
 .third{display:flex;justify-content:center;gap:12px}
 .third button{min-width:90px}
 
-/* 我的内容 */
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
-.mcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.mcard h3{margin:0 0 4px;font-size:16px}
-.pbar{height:6px;background:var(--soft2);border-radius:999px;overflow:hidden;margin-top:6px;width:220px;max-width:100%}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2))}
-
-@media (max-width:900px){
+/* 响应式 */
+@media (max-width:1000px){
   .grid{grid-template-columns:repeat(2,1fr)}
-  .fwrap{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
   .study{grid-template-columns:1fr}
-  .player{position:sticky;top:64px;z-index:5;background:#fff;order:-1}
+  .player{position:sticky;top:64px;z-index:5;background:var(--surface);order:-1}
   .nav{display:none}
-  .stats{grid-template-columns:1fr}
+  .fwrap{grid-template-columns:1fr 1fr}
 }
-@media (max-width:560px){
+@media (max-width:700px){
   .grid{grid-template-columns:1fr}
+  .stats,.split{grid-template-columns:1fr}
+  .infogrid{grid-template-columns:repeat(2,1fr)}
   .fwrap{grid-template-columns:1fr}
   .top{padding:0 14px}
-  .brand span{display:none}
+  .brand span:last-child{display:none}
+  .slogan{font-size:17px}
+  .pbar{width:100%}
 }
 </style>
 </head>
@@ -203,14 +283,15 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
   <header class="top">
     <div class="brand"><span id="logoTop"></span><span>听力派</span></div>
     <nav class="nav">
-      <button data-nav="home" class="active">语料广场</button>
+      <button data-nav="square" class="active">语料广场</button>
       <button data-nav="mine">我的内容</button>
       <button data-nav="progress">学习进度</button>
     </nav>
     <div class="avatarWrap">
-      <button id="avatar" title="账户">K</button>
+      <button id="avatar" title="个人中心">K</button>
       <div id="menu" hidden>
         <div class="mhead" id="menuEmail"></div>
+        <button data-m="profile">个人资料</button>
         <button data-m="study">学习设置</button>
         <button data-m="account">账户设置</button>
         <button data-m="notice">通知管理</button>
@@ -220,53 +301,36 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
   </header>
 
   <main>
-    <!-- 语料广场（首页） -->
-    <section id="vHome">
-      <div class="sec-head">
-        <h2>热门学习内容</h2>
-        <button class="ghost" id="moreBtn">更多 ›</button>
-      </div>
-      <div class="grid" id="hotGrid"></div>
+    <!-- 语料广场 -->
+    <section id="vSquare">
+      <p class="slogan">发现你的下一段语料，从感兴趣的内容开始，让语言学习自然发生。</p>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" placeholder="搜索语料、主题、关键词" autocomplete="off">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="filters" id="filters"></div>
+      <div class="muted" id="count" style="margin-bottom:10px"></div>
+      <div class="grid" id="allGrid"></div>
 
       <div class="sec-head" style="margin-top:36px"><h2>我们的成就</h2></div>
       <div class="stats" id="statsBox"></div>
     </section>
 
-    <!-- 全部语料广场 -->
-    <section id="vAll" hidden>
-      <div class="sec-head"><h2>全部语料</h2><button class="ghost" data-nav="home">‹ 返回</button></div>
-      <div class="grid" id="allGrid"></div>
-    </section>
-
     <!-- 我的内容 -->
     <section id="vMine" hidden>
-      <div class="tabs">
-        <button id="tabMat" class="on">我的语料</button>
-        <button id="tabVocab">收藏单词 <span id="vocabCount" class="muted"></span></button>
+      <div class="sec-head">
+        <h2>我的内容</h2>
+        <button class="primary" id="openUpload">+ 上传语料</button>
       </div>
-      <div id="matPane">
-        <div class="row between">
-          <div class="chips" id="catChips"></div>
-          <div class="row">
-            <button id="manageCat">管理分类</button>
-            <button class="primary" id="addMat">+ 新语料</button>
-          </div>
-        </div>
-        <div id="matList"></div>
-      </div>
-      <div id="vocabPane" hidden>
-        <div class="row" style="margin-bottom:12px">
-          <input id="vocabSearch" placeholder="搜索单词或释义" style="flex:1">
-          <button id="copyVocab">复制全部</button>
-        </div>
-        <div id="vocabList"></div>
-      </div>
+      <div class="chips" id="mineTabs"></div>
+      <div id="mineBody"></div>
     </section>
 
     <!-- 学习进度 -->
     <section id="vProgress" hidden>
       <div class="sec-head"><h2>学习进度</h2></div>
-      <div id="progList"></div>
+      <div id="progressBody"></div>
     </section>
 
     <!-- 学习页 -->
@@ -278,7 +342,12 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
             <strong id="studyTitle"></strong>
             <button id="copyAll">复制全部文本</button>
           </div>
-          <div class="muted" style="margin-bottom:6px">点击一句播放；点击单词查看翻译并可收藏；每句下方可以写批注。</div>
+          <div class="tags" id="studyTags"></div>
+          <div class="row" style="margin-bottom:8px">
+            <label class="lbl"><input type="checkbox" id="showOrig" checked style="width:auto"> 显示原文</label>
+            <label class="lbl"><input type="checkbox" id="showTr" style="width:auto"> 显示翻译</label>
+          </div>
+          <div class="muted" style="margin-bottom:6px">点击一句播放；点击单词查看翻译并收藏；句下可以写批注。</div>
           <div id="sents"></div>
         </div>
         <div class="panel player">
@@ -298,17 +367,17 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
             <span class="lbl">倍速</span>
             <select id="speed" style="width:auto">
               <option value="0.5">0.5x</option><option value="0.75">0.75x</option>
-              <option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
+              <option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
             </select>
             <span class="lbl">单句循环</span>
             <select id="loopSel" style="width:auto">
-              <option value="1" selected>不循环</option><option value="3">3 遍</option><option value="5">5 遍</option>
+              <option value="1">不循环</option><option value="3">3 遍</option><option value="5">5 遍</option>
               <option value="10">10 遍</option><option value="20">20 遍</option><option value="Infinity">无限</option>
             </select>
           </div>
           <label class="lbl"><input type="checkbox" id="cont" style="width:auto"> 播完一句自动播下一句</label>
           <div class="ctrl">
-            <label style="border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer;background:#fff">上传音频<input type="file" id="audioFile" accept="audio/*" hidden></label>
+            <label class="btnlike">上传音频<input type="file" id="audioFile" accept="audio/*" hidden></label>
             <span class="muted" id="audioTip"></span>
           </div>
         </div>
@@ -320,8 +389,8 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
     <div class="fwrap">
       <div>
         <div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:18px"><span id="logoFoot"></span>听力派</div>
-        <div class="slogan">让每一次听，都有进步。</div>
-        <div class="slogan">Every listen is a step forward.</div>
+        <div class="slog">让每一次听，都有进步。</div>
+        <div class="slog">Every listen is a step forward.</div>
       </div>
       <div>
         <h4>关于我们</h4>
@@ -354,23 +423,45 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
   </div>
 </div>
 
-<!-- 新增语料 -->
+<!-- 语料详情 -->
+<dialog id="detailDlg">
+  <div id="detailBody"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button data-close>关闭</button></div>
+</dialog>
+
+<!-- 上传语料 -->
 <dialog id="matDlg">
   <form method="dialog" id="matForm">
-    <h3 style="margin-top:0;color:var(--dark)">新增语料</h3>
-    <div class="field"><label>标题</label><input id="mTitle" required></div>
-    <div class="field"><label>分类</label><select id="mCat"></select></div>
+    <h3 style="margin-top:0;color:var(--dark)">上传语料</h3>
     <div class="field">
       <div id="dropZone" style="border:2px dashed var(--p4);border-radius:12px;padding:16px;text-align:center;color:var(--muted);cursor:pointer">把音频文件拖到这里，或点击选择</div>
       <input type="file" id="mAudio" accept="audio/*" hidden>
     </div>
     <div class="field">
-      <label>文稿（每句以时间开头，例如 <code>00:02 Hello there.</code>；没有时间的行会接到上一句后面）</label>
-      <textarea id="mText" rows="8" required></textarea>
+      <label>文稿（每句以时间开头，例如 <code>00:02 Hello there.</code>）</label>
+      <textarea id="mText" rows="6"></textarea>
+      <button type="button" disabled style="margin-top:6px">AI 自动转录（即将开放，付费功能）</button>
+    </div>
+    <div class="field"><label>标题</label><input id="mTitle" required></div>
+    <div class="row" style="gap:10px;margin-bottom:14px;align-items:stretch">
+      <div class="grow"><label class="lbl">分类</label><select id="mCat"></select></div>
+      <div class="grow"><label class="lbl">内容类型</label><select id="mType"></select></div>
+    </div>
+    <div class="row" style="gap:10px;margin-bottom:14px;align-items:stretch">
+      <div class="grow"><label class="lbl">难度</label><select id="mDiff"></select></div>
+      <div class="grow"><label class="lbl">口音</label><select id="mAccent"></select></div>
+      <div class="grow"><label class="lbl">主题</label><select id="mTopic"></select></div>
+    </div>
+    <div class="field">
+      <label>可见范围</label>
+      <select id="mVis">
+        <option value="private">仅自己可见（默认）</option>
+        <option value="public" disabled>公开发布至语料广场（即将开放）</option>
+      </select>
     </div>
     <div class="row" style="justify-content:flex-end">
-      <button value="cancel" formnovalidate>取消</button>
-      <button class="primary" value="ok">保存</button>
+      <button type="button" data-close>取消</button>
+      <button class="primary" value="ok">保存并开始学习</button>
     </div>
   </form>
 </dialog>
@@ -381,8 +472,139 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
   <div id="catRows"></div>
   <div class="row" style="margin:10px 0"><button id="addCatRow">+ 增加分类</button></div>
   <div class="row" style="justify-content:flex-end">
-    <button id="catCancel">取消</button>
+    <button data-close>取消</button>
     <button class="primary" id="catSave">保存</button>
+  </div>
+</dialog>
+
+<!-- 个人资料 -->
+<dialog id="profileDlg">
+  <h3 style="margin-top:0;color:var(--dark)">个人资料</h3>
+  <div class="row" style="margin-bottom:14px">
+    <div id="avatarPreview" class="avatarBig">K</div>
+    <label class="btnlike">更换头像<input type="file" id="avatarFile" accept="image/*" hidden></label>
+  </div>
+  <div class="field"><label>昵称</label><input data-k="profile.nick" maxlength="20"></div>
+  <div class="field"><label>个人简介</label><textarea data-k="profile.bio" rows="3" maxlength="120"></textarea></div>
+  <div class="field"><label>当前水平阶段</label>
+    <select data-k="profile.level">
+      <option value="">未设置</option><option>高中</option><option>大学</option><option>英语四六级</option><option>雅思</option><option>托福</option><option>其他</option>
+    </select>
+  </div>
+  <div class="field"><label>学习类型（可选）</label>
+    <select data-k="profile.style">
+      <option value="">未设置</option><option>勤奋型</option><option>刻苦型</option><option>自由型</option>
+    </select>
+  </div>
+  <p class="muted small">个人主页将在公开发布功能上线后开放。</p>
+  <div class="row" style="justify-content:flex-end"><button class="primary" data-close>完成</button></div>
+</dialog>
+
+<!-- 学习设置 -->
+<dialog id="setDlg">
+  <h3 style="margin-top:0;color:var(--dark)">学习设置</h3>
+  <div class="field"><label>每日学习目标（分钟）</label><input type="number" min="5" max="600" data-k="goal" data-num></div>
+  <div class="field"><label>默认播放速度</label>
+    <select data-k="speed" data-num>
+      <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
+    </select>
+  </div>
+  <div class="field"><label>默认单句循环</label>
+    <select data-k="loop" data-num>
+      <option value="1">不循环</option><option value="3">3 遍</option><option value="5">5 遍</option><option value="10">10 遍</option><option value="20">20 遍</option><option value="Infinity">无限</option>
+    </select>
+  </div>
+  <div class="field"><label>每句之间的停顿</label>
+    <select data-k="pause" data-num>
+      <option value="0">不停顿</option><option value="1">1 秒</option><option value="2">2 秒</option><option value="3">3 秒</option><option value="5">5 秒</option>
+    </select>
+  </div>
+  <div class="field"><label>默认字幕模式</label>
+    <select data-k="subs">
+      <option value="both">原文 + 翻译</option><option value="orig">仅原文</option><option value="trans">仅翻译</option>
+    </select>
+  </div>
+  <label class="lbl row" style="margin-bottom:8px"><input type="checkbox" data-k="autoNext" style="width:auto"> 播完一句自动播放下一句</label>
+  <label class="lbl row"><input type="checkbox" data-k="autoSave" style="width:auto"> 自动保存学习进度</label>
+  <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="primary" data-close>完成</button></div>
+</dialog>
+
+<!-- 账户设置 -->
+<dialog id="accDlg">
+  <h3 style="margin-top:0;color:var(--dark)">账户设置</h3>
+  <div class="sect"><h4>邮箱</h4><p class="muted" id="accEmail" style="margin:0"></p></div>
+  <div class="sect">
+    <h4>修改密码</h4>
+    <input id="newPw" type="password" placeholder="新密码（至少 6 位）" autocomplete="new-password">
+    <input id="newPw2" type="password" placeholder="再次输入新密码" autocomplete="new-password">
+    <button class="primary" id="changePw">保存新密码</button>
+  </div>
+  <div class="sect">
+    <h4>找回密码</h4>
+    <button id="sendReset">发送重置邮件到我的邮箱</button>
+  </div>
+  <div class="sect">
+    <h4>第三方登录</h4>
+    <p class="muted" style="margin:0">微信、支付宝、QQ 暂未开放</p>
+  </div>
+  <div class="sect">
+    <h4>语言</h4>
+    <select data-k="lang">
+      <option value="zh">简体中文</option><option value="en" disabled>English（即将开放）</option>
+    </select>
+  </div>
+  <div class="sect">
+    <h4>外观</h4>
+    <select data-k="theme">
+      <option value="light">浅色</option><option value="dark">深色</option><option value="system">跟随系统</option>
+    </select>
+  </div>
+  <div class="sect">
+    <h4>隐私</h4>
+    <select data-k="visibility">
+      <option value="private">默认仅自己可见</option><option value="public" disabled>公开（即将开放）</option>
+    </select>
+  </div>
+  <div class="sect">
+    <h4>数据管理</h4>
+    <div class="row">
+      <button id="exportData">导出学习记录</button>
+      <button class="danger" id="wipeData">清空学习数据</button>
+    </div>
+    <p class="muted small" style="margin-top:8px">如需注销账户，请发送邮件至 ssq000708@gmail.com 申请，我们会在服务端为你完成删除。</p>
+  </div>
+  <div class="row" style="justify-content:flex-end"><button data-close>关闭</button></div>
+</dialog>
+
+<!-- 通知管理 -->
+<dialog id="noticeDlg">
+  <h3 style="margin-top:0;color:var(--dark)">通知管理</h3>
+  <div class="sect">
+    <h4>提醒与推荐</h4>
+    <label class="row"><input type="checkbox" data-k="reminder" style="width:auto"> 每日学习提醒</label>
+    <label class="row"><input type="checkbox" data-k="weekly" style="width:auto"> 学习周报</label>
+    <label class="row"><input type="checkbox" data-k="recommend" style="width:auto"> 推荐感兴趣的语料</label>
+  </div>
+  <div class="sect">
+    <h4>系统通知</h4>
+    <label class="row"><input type="checkbox" data-k="sysNotice" style="width:auto"> 功能更新与服务公告</label>
+    <label class="row"><input type="checkbox" data-k="community" style="width:auto"> 社区互动通知</label>
+  </div>
+  <div class="sect">
+    <h4>邮件通知</h4>
+    <label class="row"><input type="checkbox" data-k="email" style="width:auto"> 接收邮件通知</label>
+  </div>
+  <p class="muted small">提醒和周报的发送需要服务端定时任务，目前仅保存你的选择，功能上线后自动生效。</p>
+  <div class="row" style="justify-content:flex-end"><button class="primary" data-close>完成</button></div>
+</dialog>
+
+<!-- 退出确认 -->
+<dialog id="logoutDlg" style="width:min(380px,92vw)">
+  <h3 style="margin-top:0;color:var(--dark)">确定退出登录吗？</h3>
+  <p class="muted">退出后需要重新输入邮箱和密码才能进入。你的学习数据会保留在账户中。</p>
+  <div class="row" style="justify-content:flex-end">
+    <button data-close>取消</button>
+    <button class="danger" id="logoutOk">确认退出</button>
   </div>
 </dialog>
 
@@ -392,7 +614,7 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
   <div class="muted" style="max-height:50vh;overflow:auto;font-size:14px">
     这里放你的隐私政策正文。通常需要说明：收集哪些信息（邮箱、学习进度、批注、收藏的单词、上传的音频），这些信息用来做什么，保存在哪里，保存多久，以及用户如何删除自己的账号和数据。
   </div>
-  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="primary" id="closePolicy">我知道了</button></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="primary" data-close>我知道了</button></div>
 </dialog>
 
 <div id="toast"></div>
@@ -403,107 +625,89 @@ dialog::backdrop{background:rgba(30,27,75,.35)}
 const CONFIG = { url: 'https://fjmogirfyhsxfvkddzsg.supabase.co', key: 'sb_publishable_wFl7oJQwl_Hb6rjp48tdBA_LT6zFxWo' };
 const sb = supabase.createClient(CONFIG.url, CONFIG.key);
 
-// ====== 工具函数（必须最先定义） ======
+// ====== 工具（必须最先定义） ======
 const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = s => { s = Math.max(0, s); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
+const fmt = s => { s = Math.max(0, s || 0); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
 const wkey = w => w.toLowerCase().replace(/[^a-z']/g, '');
+const todayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 let toastT;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000); }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
 
-// ====== 品牌 logo ======
-const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="3" y="11" width="3.5" height="10" rx="1.75" fill="url(#lg)"/><rect x="9.5" y="6" width="3.5" height="20" rx="1.75" fill="url(#lg)"/><rect x="16" y="9" width="3.5" height="14" rx="1.75" fill="url(#lg)"/><rect x="22.5" y="4" width="3.5" height="24" rx="1.75" fill="url(#lg)"/></svg>`;
+// ====== 品牌 ======
+const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="11" width="3.5" height="10" rx="1.75" fill="#4F46E5"/><rect x="9.5" y="6" width="3.5" height="20" rx="1.75" fill="#4F46E5"/><rect x="16" y="9" width="3.5" height="14" rx="1.75" fill="#6366F1"/><rect x="22.5" y="4" width="3.5" height="24" rx="1.75" fill="#6366F1"/></svg>`;
 $('#logoAuth').innerHTML = LOGO;
 $('#logoTop').innerHTML = LOGO;
 $('#logoFoot').innerHTML = LOGO;
 
-// ====== 首页数据（示例，替换为真实数据） ======
+const STAR = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`;
+const STAR_F = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`;
+const SPARK = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 2c1 4 3 6 6 8-3 2-5 4-6 8-1-4-3-6-6-8 3-2 5-4 6-8z"/></svg>`;
+
+// ====== 分类与筛选数据 ======
+const TYPES = ['全部','播客','vlog','采访','演讲','日常对话','电影','新闻'];
+const DIFFS = ['雅思','高考听力','PTE 听力','日常旅游','生活英语','职业英语'];
+const ACCENTS = ['英式','美式','澳式','其他'];
+const TOPICS = ['日常生活','职场','商业科技','文化旅行','艺术','情感','心理教育'];
+const LEVELS = ['高中','大学','英语四六级','雅思','托福','其他'];
+const DDS = [
+  { k:'diff', label:'难度', opts:['全部', ...DIFFS] },
+  { k:'accent', label:'口音', opts:['全部', ...ACCENTS] },
+  { k:'topic', label:'主题', opts:['全部', ...TOPICS] },
+  { k:'dur', label:'时长', opts:['全部','5分钟以内','5–15分钟','15–30分钟','30分钟以上'] },
+  { k:'tr', label:'文稿', opts:['全部','有文稿','无文稿'] },
+  { k:'sort', label:'排序', opts:['最热门','最新上传','最多收藏','最多学习'] },
+];
+const SORTS = {
+  '最热门': (a,b) => b.hits - a.hits,
+  '最新上传': (a,b) => b.updated.localeCompare(a.updated),
+  '最多收藏': (a,b) => b.saves - a.saves,
+  '最多学习': (a,b) => b.learners - a.learners,
+};
+const F = { q:'', type:'全部', diff:'全部', accent:'全部', topic:'全部', dur:'全部', tr:'全部', sort:'最热门' };
+function durBucket(m){ return m < 5 ? '5分钟以内' : m <= 15 ? '5–15分钟' : m <= 30 ? '15–30分钟' : '30分钟以上'; }
+
+// ====== 示例语料（之后替换为真实数据） ======
 const CATALOG = [
-  { tag:'播客', title:'汤唯英文采访', author:'示例作者', rating:4.8, learners:12000, episodes:1, price:5.9, bg:'linear-gradient(135deg,#6366F1,#A855F7)' },
-  { tag:'旅游', title:'伦敦街头英语漫游', author:'示例作者', rating:4.7, learners:8600, episodes:6, price:0, bg:'linear-gradient(135deg,#0EA5E9,#6366F1)' },
-  { tag:'生活', title:'一周日常口语合集', author:'示例作者', rating:4.9, learners:15300, episodes:7, price:9.9, bg:'linear-gradient(135deg,#8B5CF6,#EC4899)' },
-  { tag:'求职', title:'面试自我介绍精听', author:'示例作者', rating:4.6, learners:6200, episodes:3, price:0, bg:'linear-gradient(135deg,#4F46E5,#312E81)' },
-  { tag:'商务英语', title:'职场会议英语', author:'示例作者', rating:4.5, learners:4100, episodes:5, price:19.9, bg:'linear-gradient(135deg,#7C3AED,#4338CA)' },
-  { tag:'饮食购物', title:'咖啡店点单对话', author:'示例作者', rating:4.8, learners:9100, episodes:2, price:0, bg:'linear-gradient(135deg,#A78BFA,#6366F1)' },
-  { tag:'饮食购物', title:'超市购物英语', author:'示例作者', rating:4.4, learners:3300, episodes:4, price:5.9, bg:'linear-gradient(135deg,#818CF8,#C084FC)' },
-  { tag:'历史人文', title:'博物馆导览精听', author:'示例作者', rating:4.7, learners:2900, episodes:3, price:6.9, bg:'linear-gradient(135deg,#4338CA,#0EA5E9)' },
-  { tag:'vlog', title:'日常 vlog 配音', author:'示例作者', rating:4.6, learners:5400, episodes:8, price:0, bg:'linear-gradient(135deg,#6366F1,#EC4899)' }
+  { id:'c1', title:'汤唯英文采访', type:'采访', difficulty:'PTE 听力', accent:'美式', topic:'文化旅行', durationMin:12, transcript:true, learners:12000, saves:860, hits:980, updated:'2026-11-20', author:'示例作者', intro:'一段真实的英文采访，语速适中，适合练习长句听辨。', price:5.9, source:'', license:'版权归原作者所有，仅供个人学习使用', bg:'linear-gradient(135deg,#6366F1,#8B5CF6)' },
+  { id:'c2', title:'伦敦街头英语漫游', type:'vlog', difficulty:'日常旅游', accent:'英式', topic:'文化旅行', durationMin:6, transcript:true, learners:8600, saves:420, hits:830, updated:'2026-11-28', author:'示例作者', intro:'跟着 vlog 走一圈伦敦，练习问路和点餐的表达。', price:0, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#0EA5E9,#6366F1)' },
+  { id:'c3', title:'一周日常口语合集', type:'日常对话', difficulty:'生活英语', accent:'澳式', topic:'日常生活', durationMin:9, transcript:true, learners:15300, saves:1210, hits:1040, updated:'2026-12-01', author:'示例作者', intro:'七段日常对话，覆盖问候、购物和约会等常见场景。', price:9.9, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#8B5CF6,#EC4899)' },
+  { id:'c4', title:'面试自我介绍精听', type:'播客', difficulty:'职业英语', accent:'澳式', topic:'职场', durationMin:4, transcript:true, learners:6200, saves:530, hits:690, updated:'2026-12-05', author:'示例作者', intro:'面试官最常问的 Tell me about yourself，学会三步结构回答。', price:0, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#4F46E5,#312E81)' },
+  { id:'c5', title:'职场会议英语', type:'演讲', difficulty:'职业英语', accent:'美式', topic:'职场', durationMin:22, transcript:false, learners:4100, saves:260, hits:510, updated:'2026-10-18', author:'示例作者', intro:'模拟一场项目会议，学习表达观点、提出异议的句型。', price:19.9, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#7C3AED,#4338CA)' },
+  { id:'c6', title:'咖啡店点单对话', type:'日常对话', difficulty:'日常旅游', accent:'美式', topic:'日常生活', durationMin:3, transcript:true, learners:9100, saves:700, hits:760, updated:'2026-11-05', author:'示例作者', intro:'最短的点单对话，适合第一次练精听。', price:0, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#A78BFA,#6366F1)' },
+  { id:'c7', title:'超市购物英语', type:'日常对话', difficulty:'生活英语', accent:'英式', topic:'日常生活', durationMin:8, transcript:true, learners:3300, saves:150, hits:420, updated:'2025-12-20', author:'示例作者', intro:'在超市问价、找商品、结账的完整对话。', price:5.9, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#818CF8,#C084FC)' },
+  { id:'c8', title:'博物馆导览精听', type:'vlog', difficulty:'日常旅游', accent:'其他', topic:'艺术', durationMin:18, transcript:false, learners:2900, saves:190, hits:380, updated:'2026-09-12', author:'示例作者', intro:'一段博物馆导览，词汇偏艺术史方向。', price:6.9, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#4338CA,#0EA5E9)' },
+  { id:'c9', title:'TED 式演讲精听', type:'演讲', difficulty:'雅思', accent:'美式', topic:'心理教育', durationMin:16, transcript:true, learners:5200, saves:640, hits:600, updated:'2026-08-30', author:'示例作者', intro:'关于学习习惯的短演讲，适合雅思听力的节奏训练。', price:0, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#6366F1,#14B8A6)' },
+  { id:'c10', title:'每日新闻简报', type:'新闻', difficulty:'高考听力', accent:'英式', topic:'商业科技', durationMin:4, transcript:true, learners:2100, saves:110, hits:300, updated:'2026-12-06', author:'示例作者', intro:'四分钟的新闻摘要，语速较快，适合进阶练习。', price:0, source:'', license:'示例内容，版权归原作者所有', bg:'linear-gradient(135deg,#475569,#6366F1)' },
+  { id:'c11', title:'电影片段对白', type:'电影', difficulty:'生活英语', accent:'美式', topic:'情感', durationMin:6, transcript:false, learners:3800, saves:380, hits:520, updated:'2026-07-11', author:'示例作者', intro:'一段生活题材电影对白，包含大量口语连读。', price:9.9, source:'', license:'版权归原作者所有，请勿传播', bg:'linear-gradient(135deg,#EC4899,#8B5CF6)' },
 ];
 const ACH = { rate:'92%', users:'12,800', hoursToday:'356' }; // 替换为真实数据
 
-function card(c){
-  const price = c.price ? `<span class="price">¥${c.price}</span>` : `<span class="price free">免费</span>`;
-  return `<div class="card">
-    <div class="cover" style="background:${c.bg}"><span class="badge">${esc(c.tag)}</span>🎧</div>
-    <div class="cbody">
-      <h3 class="ctitle">${esc(c.title)}</h3>
-      <div class="cauthor">上传作者：${esc(c.author)}</div>
-      <div class="cmeta">★ ${c.rating} · ${c.learners.toLocaleString()} 人学习 · 共 ${c.episodes} 个片段</div>
-      <div class="cfoot">${price}<button class="primary" data-learn="${esc(c.title)}">立刻学习</button></div>
-    </div>
-  </div>`;
-}
-function renderHome(){
-  $('#hotGrid').innerHTML = CATALOG.slice(0,6).map(card).join('');
-  $('#statsBox').innerHTML = `
-    <div class="stat"><b>${ACH.rate}</b><span>课程完成率</span></div>
-    <div class="stat"><b>${ACH.users}</b><span>总体学员</span></div>
-    <div class="stat"><b>${ACH.hoursToday}</b><span>今日学习小时数</span></div>`;
-}
-function renderAll(){ $('#allGrid').innerHTML = CATALOG.map(card).join(''); }
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-learn]')) toast('该课程即将开放，可先在"我的内容"上传自己的语料');
-});
-
-const SEED = `00:02 What should you say when a recruiter asks you, "So, tell me about yourself"?
-00:07 A good answer leaves an amazing first impression, which can lead to your ultimate success.
-00:13 In short, we are looking for a forty-five-second to one-minute self-introduction, and you are going to say three key things: who you are, what you do, and what you want.
-00:22 This is a template you can follow. Who you are: I am Sophie, a digital marketer with a passion for creativity and communication.
-00:31 I recently graduated from the University of ABC, majoring in marketing.
-00:37 What you do: During my time at uni, I gained hands-on experience through internships and projects, where I focused on content strategy, social media management, brand communication, and strategic planning.
-00:49 I also led a few student-led campaigns that boosted engagement and visibility for our campus organizations.
-00:55 These experiences helped me develop a solid foundation in marketing and a keen understanding of how to connect with audiences in meaningful ways.
-01:05 What you want: Now that I've graduated, I'm eager to start my professional journey and take on new challenges.
-01:10 I'm particularly excited about the opportunity at this company, where I can apply my fresh perspective and marketing skills to help drive impactful campaigns and support brand growth in the Australian market.
-01:25 Yeah, that's me. I'm super enthusiastic about contributing to your team and growing alongside the company.`;
-
-function parseTranscript(text){
-  const out = [];
-  text.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
-    const m = line.match(/^((?:\d{1,2}:){1,2}\d{2})\s+(.*)$/);
-    if (m) out.push({ start: m[1].split(':').reduce((a, v) => a*60 + Number(v), 0), text: m[2], note: '' });
-    else if (out.length) out[out.length-1].text += ' ' + line;
-  });
-  return out;
-}
-function seed(){
-  return { categories:['求职','生活','工作','vlog','播客'], curCat:'全部', dict:{},
-    materials:[{ id:'m1', title:'标准录音 1 · 自我介绍', category:'求职', hasAudio:false, sentences:parseTranscript(SEED) }],
-    vocab:[], progress:{} };
-}
-
 // ====== 账号与数据 ======
+const DEFAULT_SETTINGS = {
+  goal:30, speed:1, loop:1, pause:0, subs:'both', autoNext:false, autoSave:true,
+  reminder:false, weekly:false, recommend:false, sysNotice:true, community:true, email:true,
+  theme:'system', visibility:'private', lang:'zh', avatar:'',
+  profile:{ nick:'', bio:'', level:'', style:'' }
+};
+function seed(){
+  return { categories:['求职','生活','工作','vlog','播客'], curCat:'全部', dict:{}, favs:[], log:{}, vocab:[], progress:{}, settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+    materials:[{ id:'m1', title:'标准录音 1 · 自我介绍', category:'求职', type:'播客', difficulty:'职业英语', accent:'澳式', topic:'职场', durationMin:2, visibility:'private', hasAudio:false, sentences:parseTranscript(SEED) }] };
+}
+function normalize(d){
+  d.categories = d.categories || ['求职','生活','工作','vlog','播客'];
+  d.curCat = d.curCat || '全部'; d.dict = d.dict || {}; d.favs = d.favs || [];
+  d.log = d.log || {}; d.vocab = d.vocab || []; d.progress = d.progress || {}; d.materials = d.materials || [];
+  const s = d.settings || {};
+  d.settings = { ...DEFAULT_SETTINGS, ...s, profile: { ...DEFAULT_SETTINGS.profile, ...(s.profile || {}) } };
+  return d;
+}
 let user = null, db = null, loaded = false, saveT = null, mode = 'login', regEmail = '';
 const REDIRECT = location.origin + location.pathname;
 const REMEMBER_KEY = 'listen-remember-email';
+let curType = null; // 上传弹窗中选中的分类
 
-function showAuth(msg){ $('#auth').hidden = false; $('#app').hidden = true; $('#authMsg').textContent = msg || ''; }
-async function enter(u){
-  user = u; $('#auth').hidden = true; $('#app').hidden = false; $('#menuEmail').textContent = u.email;
-  $('#avatar').textContent = (u.email || 'K')[0].toUpperCase();
-  const { data, error } = await sb.from('app_state').select('data').eq('user_id', u.id).maybeSingle();
-  if (error) {
-    $('#app').innerHTML = `<main style="padding:24px"><h3>数据读取失败</h3><p class="muted">${esc(error.message)}</p><p>请把这段文字发给 Claude 来排查。</p></main>`;
-    return;
-  }
-  db = (data && data.data) ? data.data : seed();
-  loaded = true; go('home');
-}
-async function checkSession(){
-  if (location.hash.includes('type=recovery')) { showRecovery(); return; }
-  const { data: { session } } = await sb.auth.getSession();
-  session ? enter(session.user) : showAuth();
-}
 function save(){
   if (!loaded) return;
   clearTimeout(saveT);
@@ -512,6 +716,72 @@ function save(){
     if (error) toast('保存失败：' + error.message);
   }, 500);
 }
+function showAuth(msg){ $('#auth').hidden = false; $('#app').hidden = true; $('#authMsg').textContent = msg || ''; }
+async function enter(u){
+  user = u; $('#auth').hidden = true; $('#app').hidden = false; $('#menuEmail').textContent = u.email;
+  const { data, error } = await sb.from('app_state').select('data').eq('user_id', u.id).maybeSingle();
+  if (error) {
+    $('#app').innerHTML = `<main style="padding:24px"><h3>数据读取失败</h3><p class="muted">${esc(error.message)}</p><p>请把这段文字发给 Claude 来排查。</p></main>`;
+    return;
+  }
+  db = normalize((data && data.data) ? data.data : seed());
+  loaded = true;
+  renderAvatar(); applyTheme(); go('square');
+}
+async function checkSession(){
+  if (location.hash.includes('type=recovery')) { showRecovery(); return; }
+  const { data: { session } } = await sb.auth.getSession();
+  session ? enter(session.user) : showAuth();
+}
+
+// ====== 通用：设置绑定 ======
+function getPath(o, p){ return p.split('.').reduce((x, k) => x && x[k], o); }
+function setPath(o, p, v){ const ks = p.split('.'); let x = o; ks.slice(0,-1).forEach(k => x = x[k]); x[ks[ks.length-1]] = v; }
+function syncInputs(){
+  if (!db) return;
+  $$('[data-k]').forEach(el => {
+    const v = getPath(db.settings, el.dataset.k);
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = (v ?? '');
+  });
+  $('#accEmail').textContent = user ? user.email : '';
+  renderAvatarPreview();
+}
+function openDlg(id){ syncInputs(); $('#' + id).showModal(); }
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (!db || !el.dataset || !el.dataset.k) return;
+  const v = el.type === 'checkbox' ? el.checked : (el.dataset.num !== undefined ? Number(el.value) : el.value);
+  setPath(db.settings, el.dataset.k, v);
+  save(); applyTheme(); renderAvatar();
+});
+function applyTheme(){
+  if (!db) return;
+  const t = db.settings.theme;
+  if (t === 'system') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+}
+function renderAvatar(){
+  const a = $('#avatar'), av = db && db.settings.avatar;
+  if (av) { a.style.backgroundImage = `url(${av})`; a.textContent = ''; }
+  else { a.style.backgroundImage = ''; a.textContent = user ? (user.email || 'K')[0].toUpperCase() : 'K'; }
+}
+function renderAvatarPreview(){
+  const a = $('#avatarPreview'), av = db && db.settings.avatar;
+  if (av) { a.style.backgroundImage = `url(${av})`; a.textContent = ''; }
+  else { a.style.backgroundImage = ''; a.textContent = user ? (user.email || 'K')[0].toUpperCase() : 'K'; }
+}
+$('#avatarFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f || !db) return;
+  const img = new Image();
+  img.onload = () => {
+    const s = 128, c = document.createElement('canvas'); c.width = c.height = s;
+    const k = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width-k)/2, (img.height-k)/2, k, k, 0, 0, s, s);
+    db.settings.avatar = c.toDataURL('image/jpeg', 0.85);
+    save(); renderAvatar(); renderAvatarPreview(); toast('头像已更新');
+  };
+  img.src = URL.createObjectURL(f);
+});
 
 // ====== 登录 / 注册 ======
 function renderMode(){
@@ -531,7 +801,6 @@ $('#togglePwd').onclick = () => {
   p.type = show ? 'text' : 'password'; $('#togglePwd').textContent = show ? '隐藏' : '显示';
 };
 $('#showPolicy').onclick = e => { e.preventDefault(); $('#policyDlg').showModal(); };
-$('#closePolicy').onclick = () => $('#policyDlg').close();
 $('#mainBtn').onclick = async () => {
   if (!$('#agree').checked) return showAuth('请先阅读并勾选同意隐私政策');
   const acc = $('#acc').value.trim(), pw = $('#pwd').value;
@@ -568,56 +837,262 @@ $('#savePwd').onclick = async () => {
 };
 sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') showRecovery(); });
 
+// ====== 账户设置：修改密码、找回密码、数据管理 ======
+$('#changePw').onclick = async () => {
+  const p1 = $('#newPw').value, p2 = $('#newPw2').value;
+  if (p1.length < 6) return toast('密码至少 6 位');
+  if (p1 !== p2) return toast('两次输入的密码不一致');
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  if (error) return toast('保存失败：' + error.message);
+  $('#newPw').value = ''; $('#newPw2').value = ''; toast('密码已更新');
+};
+$('#sendReset').onclick = async () => {
+  const { error } = await sb.auth.resetPasswordForEmail(user.email, { redirectTo: REDIRECT });
+  toast(error ? '发送失败：' + error.message : '重置邮件已发送');
+};
+$('#exportData').onclick = () => {
+  const out = { exportedAt: new Date().toISOString(), log: db.log, progress: db.progress, vocab: db.vocab, favs: db.favs, materials: db.materials };
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'listening-data.json'; a.click();
+};
+$('#wipeData').onclick = async () => {
+  if (!confirm('确定清空所有学习数据吗？语料、进度、收藏和生词都会被删除，且无法恢复。')) return;
+  const { error } = await sb.from('app_state').delete().eq('user_id', user.id);
+  if (error) return toast('清空失败：' + error.message);
+  await sb.auth.signOut(); alert('学习数据已清空，请重新登录。'); location.reload();
+};
+
 // ====== 顶部导航与头像菜单 ======
-function setNav(name){ document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === name)); }
+function setNav(name){ $$('.nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === name)); }
 function go(view){
-  const map = { home:'#vHome', all:'#vAll', mine:'#vMine', progress:'#vProgress', study:'#vStudy' };
-  ['#vHome','#vAll','#vMine','#vProgress','#vStudy'].forEach(s => $(s).hidden = s !== map[view]);
-  setNav(view === 'all' ? 'home' : view === 'study' ? 'mine' : view);
-  if (view === 'home') renderHome();
-  if (view === 'all') renderAll();
+  const map = { square:'#vSquare', mine:'#vMine', progress:'#vProgress', study:'#vStudy' };
+  ['#vSquare','#vMine','#vProgress','#vStudy'].forEach(s => $(s).hidden = s !== map[view]);
+  setNav(view === 'study' ? 'mine' : view);
+  if (view === 'square') renderSquare();
   if (view === 'mine') renderMine();
   if (view === 'progress') renderProgress();
-  if (view !== 'study') { audio.pause(); stopAt = null; }
+  if (view !== 'study') { audio.pause(); stopAt = null; clearTimeout(pendingT); }
   $('#menu').hidden = true;
   window.scrollTo(0, 0);
 }
-document.querySelectorAll('.nav button').forEach(b => b.onclick = () => go(b.dataset.nav));
-$('#moreBtn').onclick = () => go('all');
+$$('.nav button').forEach(b => b.onclick = () => go(b.dataset.nav));
 $('#avatar').onclick = e => { e.stopPropagation(); $('#menu').hidden = !$('#menu').hidden; };
+$$('[data-m]').forEach(b => b.onclick = () => {
+  const m = b.dataset.m; $('#menu').hidden = true;
+  if (m === 'logout') return $('#logoutDlg').showModal();
+  if (m === 'profile') return openDlg('profileDlg');
+  if (m === 'study') return openDlg('setDlg');
+  if (m === 'account') return openDlg('accDlg');
+  if (m === 'notice') return openDlg('noticeDlg');
+});
+$('#logoutOk').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+// 通用关闭按钮 + 点击外部关闭菜单
 document.addEventListener('click', e => {
+  const c = e.target.closest('[data-close]');
+  if (c) c.closest('dialog').close();
   if (!e.target.closest('.avatarWrap')) $('#menu').hidden = true;
+  if (!e.target.closest('.dd')) closeMenus();
   if (!$('#pop').hidden && !e.target.closest('#pop') && !e.target.closest('.w')) $('#pop').hidden = true;
 });
-document.querySelectorAll('[data-m]').forEach(b => b.onclick = async () => {
-  const m = b.dataset.m;
-  if (m === 'logout') { await sb.auth.signOut(); location.reload(); return; }
-  $('#menu').hidden = true; toast('该功能即将开放');
+
+// ====== 语料广场 ======
+function closeMenus(){ $$('.ddmenu').forEach(m => m.hidden = true); }
+function renderChips(){
+  $('#chips').innerHTML = TYPES.map(t => `<button class="chip ${F.type===t?'on':''}" data-t="${t}">${t}</button>`).join('');
+}
+function renderFilters(){
+  $('#filters').innerHTML = DDS.map(d => `
+    <div class="dd" data-k="${d.k}">
+      <button type="button" class="ddbtn">${d.label}：<b>${esc(F[d.k])}</b> <span class="car">▾</span></button>
+      <div class="ddmenu" hidden>${d.opts.map(o => `<button type="button" class="${F[d.k]===o?'sel':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    </div>`).join('');
+}
+function match(c){
+  const q = F.q.trim().toLowerCase();
+  if (q && ![c.title, c.author, c.type, c.topic, c.difficulty, c.intro].join(' ').toLowerCase().includes(q)) return false;
+  if (F.type !== '全部' && c.type !== F.type) return false;
+  if (F.diff !== '全部' && c.difficulty !== F.diff) return false;
+  if (F.accent !== '全部' && c.accent !== F.accent) return false;
+  if (F.topic !== '全部' && c.topic !== F.topic) return false;
+  if (F.dur !== '全部' && durBucket(c.durationMin) !== F.dur) return false;
+  if (F.tr === '有文稿' && !c.transcript) return false;
+  if (F.tr === '无文稿' && c.transcript) return false;
+  return true;
+}
+function card(c){
+  const fav = db.favs.includes(c.id);
+  return `<article class="card" data-id="${c.id}">
+    <div class="cover" style="background:${c.bg}"><span class="badge">${esc(c.type)}</span></div>
+    <div class="cbody">
+      <h3 class="ctitle">${esc(c.title)}</h3>
+      <div class="cauthor">上传作者：${esc(c.author)}</div>
+      <div class="cmeta">${esc(c.difficulty)} · ${esc(c.accent)} · ${c.durationMin} 分钟 · ${c.learners.toLocaleString()} 人学习</div>
+      <div class="cfoot">
+        <span class="price ${c.price ? '' : 'free'}">${c.price ? '¥' + c.price : '免费'}</span>
+        <div class="row" style="gap:6px">
+          <button class="iconbtn ${fav?'on':''}" data-fav="${c.id}" title="${fav?'取消收藏':'收藏'}">${fav?STAR_F:STAR}</button>
+          <button class="primary" data-learn="${c.id}">立刻学习</button>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+function renderGrid(){
+  const list = CATALOG.filter(match).sort(SORTS[F.sort]);
+  $('#count').textContent = `共 ${list.length} 个语料`;
+  $('#allGrid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">没有符合条件的语料，换个筛选条件试试。</p>';
+}
+function renderSquare(){
+  renderChips(); renderFilters(); renderGrid();
+  $('#statsBox').innerHTML = `
+    <div class="stat"><b>${ACH.rate}</b><span>课程完成率</span></div>
+    <div class="stat"><b>${ACH.users}</b><span>总体学员</span></div>
+    <div class="stat"><b>${ACH.hoursToday}</b><span>今日学习小时数</span></div>`;
+}
+$('#q').addEventListener('focus', e => { e.target.dataset.ph = e.target.placeholder; e.target.placeholder = ''; });
+$('#q').addEventListener('blur', e => { if (!e.target.value) e.target.placeholder = e.target.dataset.ph || ''; });
+$('#q').addEventListener('input', e => { F.q = e.target.value; renderGrid(); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; F.type = b.dataset.t; renderSquare(); });
+$('#filters').addEventListener('click', e => {
+  const btn = e.target.closest('.ddbtn'), opt = e.target.closest('[data-v]');
+  if (btn) { const menu = btn.nextElementSibling, open = menu.hidden; closeMenus(); menu.hidden = !open; return; }
+  if (opt) { F[opt.closest('.dd').dataset.k] = opt.dataset.v; renderSquare(); }
+});
+$('#allGrid').addEventListener('click', e => {
+  const fav = e.target.closest('[data-fav]'), learn = e.target.closest('[data-learn]'), c = e.target.closest('.card');
+  if (fav) { e.stopPropagation(); return toggleFav(fav.dataset.fav); }
+  if (learn) { e.stopPropagation(); return learnCatalog(learn.dataset.learn); }
+  if (c) openDetail(c.dataset.id);
+});
+function toggleFav(id){
+  const i = db.favs.indexOf(id);
+  if (i >= 0) db.favs.splice(i, 1); else db.favs.push(id);
+  save(); renderGrid();
+  if (!$('#detailDlg').open) return;
+  openDetail(id);
+}
+function learnCatalog(id){
+  if (!db.progress[id]) db.progress[id] = { idx:0, t:Date.now() };
+  save();
+  toast('该语料的音频即将接入，可以先上传自己的语料练习');
+}
+function openDetail(id){
+  const c = CATALOG.find(x => x.id === id); if (!c) return;
+  const fav = db.favs.includes(id), started = !!db.progress[id];
+  const related = CATALOG.filter(x => x.id !== id && x.type === c.type).concat(CATALOG.filter(x => x.id !== id && x.type !== c.type)).slice(0, 3);
+  $('#detailBody').innerHTML = `
+    <div class="dcover" style="background:${c.bg}"><span class="badge">${esc(c.type)}</span></div>
+    <h2 class="dtitle">${esc(c.title)}</h2>
+    <div class="muted">上传者：${esc(c.author)}</div>
+    <p class="dintro">${esc(c.intro)}</p>
+    <div class="sect"><h4>学习信息</h4>
+      <div class="infogrid">
+        <div><span>难度</span><b>${esc(c.difficulty)}</b></div>
+        <div><span>口音</span><b>${esc(c.accent)}</b></div>
+        <div><span>语速</span><b>待标注</b></div>
+        <div><span>时长</span><b>${c.durationMin} 分钟</b></div>
+        <div><span>语言</span><b>English</b></div>
+        <div><span>文稿</span><b>${c.transcript ? '有' : '无'}</b></div>
+      </div>
+    </div>
+    <div class="sect"><h4>社区数据</h4>
+      <div class="row"><span>收藏 ${c.saves} 人</span><span>·</span><span>学习 ${c.learners.toLocaleString()} 人</span></div>
+    </div>
+    <div class="sect"><h4>试听</h4>
+      <button disabled>▶ 试听（音频接入后开放）</button>
+    </div>
+    <div class="row" style="margin:16px 0">
+      <button class="primary" data-dlearn="${id}">${started ? '继续学习' : '开始精听'}</button>
+      <button data-dfav="${id}">${fav ? '★ 已收藏' : '☆ 收藏到我的语料库'}</button>
+    </div>
+    <div class="sect"><h4>来源与版权</h4>
+      <p class="muted" style="margin:0 0 6px">${c.source ? `来源：<a href="${esc(c.source)}" target="_blank" rel="noopener">原始链接</a>` : '来源信息待补充'}</p>
+      <p class="muted" style="margin:0">${esc(c.license)}</p>
+    </div>
+    <div class="sect"><h4>内容反馈</h4>
+      <a href="mailto:ssq000708@gmail.com?subject=${encodeURIComponent('内容反馈：' + c.title)}">反馈文稿错误或内容问题</a>
+    </div>
+    <div class="sect"><h4>相关推荐</h4>
+      <div class="mini">${related.map(r => `<button class="minicard" data-open="${r.id}"><b>${esc(r.title)}</b><span>${esc(r.type)} · ${r.durationMin} 分钟</span></button>`).join('')}</div>
+    </div>`;
+  if (!$('#detailDlg').open) $('#detailDlg').showModal();
+}
+$('#detailBody').addEventListener('click', e => {
+  const l = e.target.closest('[data-dlearn]'), f = e.target.closest('[data-dfav]'), o = e.target.closest('[data-open]');
+  if (l) return learnCatalog(l.dataset.dlearn);
+  if (f) return toggleFav(f.dataset.dfav);
+  if (o) return openDetail(o.dataset.open);
 });
 
 // ====== 我的内容 ======
-function renderMine(){
-  renderTabsCounts();
-  if (!$('#vocabPane').hidden) renderVocab();
-  $('#catChips').innerHTML = ['全部', ...db.categories].map(c =>
-    `<button class="${db.curCat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  const list = db.materials.filter(m => db.curCat === '全部' || m.category === db.curCat);
-  $('#matList').innerHTML = list.length ? list.map(m => `
-    <div class="mcard">
-      <div><h3>${esc(m.title)}</h3>
-      <div class="muted">${esc(m.category)} · ${m.sentences.length} 句 · ${m.hasAudio ? '已有音频' : '未上传音频'}</div></div>
-      <div class="row"><button class="primary" data-study="${m.id}">学习</button><button class="danger" data-del="${m.id}">删除</button></div>
-    </div>`).join('') : '<p class="muted">这个分类下还没有语料，点击"+ 新语料"添加。</p>';
+const MINE_TABS = ['我的上传','我的收藏','最近学习','正在学习','已完成','我的生词','自定义文件夹'];
+let mineTab = '我的上传', mineCat = '全部';
+const empty = t => `<p class="empty">${t}</p>`;
+function matCard(m){
+  const p = db.progress[m.id], n = m.sentences.length;
+  const pct = p ? (p.done ? 100 : Math.round(((p.idx + 1) / n) * 100)) : 0;
+  return `<div class="mcard">
+    <div class="grow">
+      <h3>${esc(m.title)}</h3>
+      <div class="muted">${esc(m.type || '未分类')} · ${esc(m.difficulty || '未设置')} · ${esc(m.accent || '未设置')} · ${n} 句${m.hasAudio ? '' : ' · 未上传音频'}</div>
+      <div class="pbar"><i style="width:${pct}%"></i></div>
+      <div class="muted small">完成 ${pct}%</div>
+    </div>
+    <div class="row">
+      <button class="primary" data-study="${m.id}">${p ? '继续学习' : '开始精听'}</button>
+      <button class="danger" data-del="${m.id}">删除</button>
+    </div>
+  </div>`;
 }
-function renderTabsCounts(){ $('#vocabCount').textContent = db.vocab.length ? `(${db.vocab.length})` : ''; }
-$('#tabMat').onclick = () => { $('#matPane').hidden = false; $('#vocabPane').hidden = true; $('#tabMat').className = 'on'; $('#tabVocab').className = ''; };
-$('#tabVocab').onclick = () => { $('#matPane').hidden = true; $('#vocabPane').hidden = false; $('#tabVocab').className = 'on'; $('#tabMat').className = ''; renderVocab(); };
-$('#catChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; db.curCat = b.dataset.c; save(); renderMine(); });
-$('#matList').addEventListener('click', async e => {
-  const s = e.target.closest('[data-study]'), d = e.target.closest('[data-del]');
-  if (s) return openStudy(s.dataset.study);
-  if (d && confirm('删除这篇语料？（音频文件也会删除，收藏的单词会保留）')) {
-    const id = d.dataset.del;
+function listMats(list){ return list.length ? list.map(matCard).join('') : empty('这里还没有内容。'); }
+function vocabHtml(){
+  if (!db.vocab.length) return empty('还没有收藏的单词。在学习页点击单词即可收藏。');
+  return db.vocab.slice().sort((a,b) => b.created - a.created).map(v => {
+    const from = (db.materials.find(m => m.id === v.mid) || {}).title || '（已删除的语料）';
+    return `<div class="mcard">
+      <div class="grow">
+        <h3>${esc(v.display || v.word)}</h3>
+        <div>${esc(v.meaning || '（暂无释义）')}</div>
+        <div class="muted" style="margin-top:4px">${esc(v.sentence)}</div>
+        <div class="muted small">来自：${esc(from)}</div>
+      </div>
+      <button class="danger" data-vdel="${v.id}">删除</button>
+    </div>`;
+  }).join('');
+}
+function renderMine(){
+  $('#mineTabs').innerHTML = MINE_TABS.map(t =>
+    `<button class="chip ${mineTab===t?'on':''}" data-mt="${t}">${t}${t==='我的生词' && db.vocab.length ? ' (' + db.vocab.length + ')' : ''}</button>`).join('');
+  let html = '';
+  if (mineTab === '我的上传') {
+    html = `<div class="chips">${['全部', ...db.categories].map(c => `<button class="chip ${mineCat===c?'on':''}" data-mc="${esc(c)}">${esc(c)}</button>`).join('')}<button class="ghost" data-act="cat">管理分类</button></div>`
+      + listMats(db.materials.filter(m => mineCat === '全部' || m.category === mineCat));
+  }
+  else if (mineTab === '我的收藏') {
+    const items = CATALOG.filter(c => db.favs.includes(c.id));
+    html = items.length ? `<div class="grid">${items.map(card).join('')}</div>` : empty('还没有收藏的语料，去语料广场看看吧。');
+  }
+  else if (mineTab === '最近学习') {
+    html = listMats(db.materials.filter(m => db.progress[m.id]).sort((a,b) => (db.progress[b.id].t||0) - (db.progress[a.id].t||0)));
+  }
+  else if (mineTab === '正在学习') html = listMats(db.materials.filter(m => db.progress[m.id] && !db.progress[m.id].done));
+  else if (mineTab === '已完成') html = listMats(db.materials.filter(m => db.progress[m.id] && db.progress[m.id].done));
+  else if (mineTab === '我的生词') html = vocabHtml();
+  else html = empty('自定义文件夹即将开放。');
+  $('#mineBody').innerHTML = html;
+}
+$('#mineTabs').addEventListener('click', e => { const b = e.target.closest('[data-mt]'); if (!b) return; mineTab = b.dataset.mt; renderMine(); });
+$('#mineBody').addEventListener('click', async e => {
+  const mc = e.target.closest('[data-mc]'), act = e.target.closest('[data-act]'), st = e.target.closest('[data-study]'),
+        del = e.target.closest('[data-del]'), vd = e.target.closest('[data-vdel]'), fav = e.target.closest('[data-fav]');
+  if (mc) { mineCat = mc.dataset.mc; return renderMine(); }
+  if (act && act.dataset.act === 'cat') return openCatDlg();
+  if (st) return openStudy(st.dataset.study);
+  if (vd) { db.vocab = db.vocab.filter(v => v.id !== vd.dataset.vdel); save(); return renderMine(); }
+  if (fav) { return toggleFav(fav.dataset.fav); }
+  if (del && confirm('删除这篇语料？（音频文件也会删除，收藏的单词会保留）')) {
+    const id = del.dataset.del;
     db.materials = db.materials.filter(m => m.id !== id); delete db.progress[id];
     await sb.storage.from('audio').remove([`${user.id}/${id}`]);
     save(); renderMine();
@@ -633,11 +1108,10 @@ function drawCatRows(){
       <button class="danger" data-rm="${i}">删除</button>
     </div>`).join('');
 }
-$('#manageCat').onclick = () => { catDraft = db.categories.map(c => ({ orig: c, name: c })); drawCatRows(); $('#catDlg').showModal(); };
+function openCatDlg(){ catDraft = db.categories.map(c => ({ orig: c, name: c })); drawCatRows(); $('#catDlg').showModal(); }
 $('#addCatRow').onclick = () => { catDraft.push({ orig: null, name: '' }); drawCatRows(); };
 $('#catRows').addEventListener('input', e => { if (e.target.matches('input')) catDraft[Number(e.target.dataset.i)].name = e.target.value; });
 $('#catRows').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; catDraft.splice(Number(b.dataset.rm), 1); drawCatRows(); });
-$('#catCancel').onclick = () => $('#catDlg').close();
 $('#catSave').onclick = () => {
   const rows = catDraft.map(r => ({ ...r, name: r.name.trim() }));
   if (!rows.length) return toast('至少保留一个分类');
@@ -651,17 +1125,34 @@ $('#catSave').onclick = () => {
   });
   db.categories = rows.map(r => r.name);
   db.curCat = map.get(db.curCat) || '全部';
+  if (!map.has(mineCat)) mineCat = '全部';
   save(); renderMine(); $('#catDlg').close(); toast('分类已保存');
 };
 
-// 新增语料
-$('#addMat').onclick = () => {
-  $('#mCat').innerHTML = db.categories.map(c => `<option ${c===db.curCat?'selected':''}>${esc(c)}</option>`).join('');
-  $('#mTitle').value = ''; $('#mText').value = ''; $('#mAudio').value = '';
+// 上传语料
+const UP_FIELDS = [
+  { id:'mType', opts: TYPES.slice(1) },
+  { id:'mDiff', opts: DIFFS },
+  { id:'mAccent', opts: ACCENTS },
+  { id:'mTopic', opts: TOPICS },
+];
+let pendingDur = 0;
+$('#openUpload').onclick = () => {
+  $('#mCat').innerHTML = db.categories.map(c => `<option ${c===mineCat?'selected':''}>${esc(c)}</option>`).join('');
+  UP_FIELDS.forEach(f => $('#' + f.id).innerHTML = f.opts.map(o => `<option>${esc(o)}</option>`).join(''));
+  $('#mTitle').value = ''; $('#mText').value = ''; $('#mAudio').value = ''; pendingDur = 0;
   $('#dropZone').textContent = '把音频文件拖到这里，或点击选择';
   $('#matDlg').showModal();
 };
 $('#dropZone').addEventListener('click', () => $('#mAudio').click());
+function pickFile(f){
+  if (!f) return;
+  const dt = new DataTransfer(); dt.items.add(f); $('#mAudio').files = dt.files;
+  $('#dropZone').textContent = '已选择：' + f.name;
+  const a = new Audio(URL.createObjectURL(f));
+  a.addEventListener('loadedmetadata', () => { pendingDur = Math.max(1, Math.round(a.duration / 60)); });
+}
+$('#mAudio').addEventListener('change', e => pickFile(e.target.files[0]));
 const dz = $('#dropZone');
 dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = 'var(--p)'; });
 dz.addEventListener('dragleave', () => dz.style.borderColor = '');
@@ -669,12 +1160,13 @@ dz.addEventListener('drop', e => {
   e.preventDefault(); dz.style.borderColor = '';
   const f = e.dataTransfer.files[0];
   if (!f || !(f.type.startsWith('audio') || /\.(mp3|m4a|wav|aac|ogg)$/i.test(f.name))) return toast('请拖入音频文件');
-  $('#mAudio').files = e.dataTransfer.files;
-  dz.textContent = '已选择：' + f.name;
+  pickFile(f);
 });
 $('#matForm').addEventListener('submit', async e => {
   if (e.submitter && e.submitter.value === 'cancel') return;
   e.preventDefault();
+  const title = $('#mTitle').value.trim();
+  if (!title) return toast('请填写标题');
   const sentences = parseTranscript($('#mText').value);
   if (!sentences.length) return toast('文稿每句需要以时间开头，例如 00:02');
   const id = 'm' + Date.now(), file = $('#mAudio').files[0];
@@ -682,60 +1174,95 @@ $('#matForm').addEventListener('submit', async e => {
     const { error } = await sb.storage.from('audio').upload(`${user.id}/${id}`, file, { upsert: true, contentType: file.type });
     if (error) return toast('音频上传失败：' + error.message);
   }
-  db.materials.push({ id, title: $('#mTitle').value.trim() || '未命名', category: $('#mCat').value, hasAudio: !!file, sentences });
-  $('#matDlg').close(); save(); renderMine(); toast('已添加');
+  db.materials.push({
+    id, title, category: $('#mCat').value, type: $('#mType').value, difficulty: $('#mDiff').value,
+    accent: $('#mAccent').value, topic: $('#mTopic').value, durationMin: pendingDur || 0,
+    visibility: 'private', hasAudio: !!file, sentences
+  });
+  $('#matDlg').close(); mineTab = '我的上传'; save(); go('mine'); toast('已保存，可以开始学习了');
 });
-
-// ====== 收藏单词 ======
-function renderVocab(){
-  const q = $('#vocabSearch').value.trim().toLowerCase();
-  const list = db.vocab.filter(v => !q || v.word.includes(q) || (v.meaning || '').toLowerCase().includes(q)).sort((a,b) => b.created - a.created);
-  const titleOf = id => db.materials.find(m => m.id === id)?.title || '（已删除的语料）';
-  $('#vocabList').innerHTML = list.length ? list.map(v => `
-    <div class="mcard">
-      <div style="flex:1;min-width:220px">
-        <h3>${esc(v.display || v.word)}</h3>
-        <div>${esc(v.meaning || '（暂无释义）')}</div>
-        <div class="muted" style="margin-top:4px">${esc(v.sentence)}</div>
-        <div class="muted">来自：${esc(titleOf(v.mid))}</div>
-      </div>
-      <button class="danger" data-vdel="${v.id}">删除</button>
-    </div>`).join('') : '<p class="muted">还没有收藏的单词。在学习页点击单词即可收藏。</p>';
-}
-$('#vocabSearch').addEventListener('input', renderVocab);
-$('#vocabList').addEventListener('click', e => {
-  const b = e.target.closest('[data-vdel]'); if (!b) return;
-  db.vocab = db.vocab.filter(v => v.id !== b.dataset.vdel); save(); renderVocab(); renderTabsCounts();
-});
-$('#copyVocab').onclick = async () => {
-  const txt = db.vocab.map(v => `${v.display || v.word}\t${v.meaning || ''}\t${v.sentence}`).join('\n');
-  try { await navigator.clipboard.writeText(txt); toast('已复制'); } catch (e) { toast('复制失败'); }
-};
 
 // ====== 学习进度 ======
-function renderProgress(){
-  $('#progList').innerHTML = db.materials.length ? db.materials.map(m => {
-    const idx = db.progress[m.id]?.idx || 0, total = m.sentences.length || 1;
-    const pct = Math.round(((idx + 1) / total) * 100);
-    return `<div class="mcard">
-      <div style="flex:1;min-width:220px"><h3>${esc(m.title)}</h3>
-        <div class="muted">已学到第 ${Math.min(idx+1,total)} / ${total} 句 · ${pct}%</div>
-        <div class="pbar"><i style="width:${pct}%"></i></div>
-      </div>
-      <button class="primary" data-study="${m.id}">继续学习</button>
-    </div>`;
-  }).join('') : '<p class="muted">还没有学习记录，先去"我的内容"添加语料吧。</p>';
+function sumLog(){ return Object.values(db.log).reduce((a, e) => ({ sec: a.sec + (e.sec||0), sents: a.sents + (e.sents||0) }), { sec:0, sents:0 }); }
+function streak(){
+  const d = new Date();
+  if (!(db.log[todayKey(d)] && db.log[todayKey(d)].sec > 0)) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (db.log[todayKey(d)] && db.log[todayKey(d)].sec > 0) { n++; d.setDate(d.getDate() - 1); }
+  return n;
 }
-$('#progList').addEventListener('click', e => { const s = e.target.closest('[data-study]'); if (s) openStudy(s.dataset.study); });
+function fmtDur(sec){ const m = Math.round(sec/60); return m < 60 ? m + ' 分钟' : (m/60).toFixed(1) + ' 小时'; }
+function lvl(m){ return m <= 0 ? 0 : m < 10 ? 1 : m < 30 ? 2 : m < 60 ? 3 : 4; }
+function renderProgress(){
+  const tot = sumLog(), st = streak();
+  const done = db.materials.filter(m => db.progress[m.id] && db.progress[m.id].done).length;
+  const todaySec = (db.log[todayKey()] || {}).sec || 0, todayMin = Math.round(todaySec/60), goal = db.settings.goal, rem = Math.max(0, goal - todayMin);
+  const week = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); week.push({ label:'日一二三四五六'[d.getDay()], min: Math.round(((db.log[todayKey(d)]||{}).sec||0)/60) }); }
+  const weekTotal = week.reduce((a, x) => a + x.min, 0);
+  const scale = Math.max(goal, ...week.map(x => x.min), 1);
+
+  // 日历：最近 12 周
+  const d0 = new Date(); d0.setDate(d0.getDate() - 83);
+  const cells = [];
+  for (let i = 0; i < d0.getDay(); i++) cells.push('<i class="hc empty"></i>');
+  for (let i = 0; i < 84; i++) {
+    const d = new Date(d0); d.setDate(d0.getDate() + i);
+    const k = todayKey(d), min = Math.round(((db.log[k]||{}).sec||0)/60);
+    cells.push(`<i class="hc lv${lvl(min)}" title="${k} · ${min} 分钟"></i>`);
+  }
+
+  $('#progressBody').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>累计学习时长</span><b>${fmtDur(tot.sec)}</b></div>
+      <div class="kpi"><span>累计精听句数</span><b>${tot.sents} 句</b></div>
+      <div class="kpi"><span>已完成语料</span><b>${done} 篇</b></div>
+      <div class="kpi"><span>连续学习</span><b>${SPARK} ${st} 天</b></div>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <h4>今日目标</h4>
+        <div class="kv"><span>目标</span><b>${goal} 分钟</b></div>
+        <div class="kv"><span>已学习</span><b>${todayMin} 分钟</b></div>
+        <div class="kv"><span>还差</span><b>${rem} 分钟</b></div>
+        <div class="pbar" style="width:100%"><i style="width:${Math.min(100, Math.round(todayMin/goal*100))}%"></i></div>
+      </div>
+      <div class="panel">
+        <h4>本周学习时长 · 共 ${weekTotal} 分钟</h4>
+        <div class="bars">${week.map(x => `<div class="bcol"><span>${x.min}</span><div class="bbar" style="height:${Math.max(3, Math.round(x.min/scale*100))}%"></div><span>${x.label}</span></div>`).join('')}</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h4>学习日历（最近 12 周）</h4>
+      <div class="heat">${cells.join('')}</div>
+      <div class="legend">少 <i class="hc lv0"></i><i class="hc lv1"></i><i class="hc lv2"></i><i class="hc lv3"></i><i class="hc lv4"></i> 多</div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h4>语料完成度</h4>
+      ${db.materials.length ? db.materials.map(m => {
+        const p = db.progress[m.id], n = m.sentences.length;
+        const pct = p ? (p.done ? 100 : Math.round(((p.idx+1)/n)*100)) : 0;
+        return `<div style="margin-bottom:12px"><div class="kv" style="margin-bottom:4px"><span>${esc(m.title)}</span><b>${pct}%</b></div><div class="pbar" style="width:100%"><i style="width:${pct}%"></i></div></div>`;
+      }).join('') : '<p class="muted">还没有语料，先去"我的内容"上传吧。</p>'}
+    </div>`;
+}
 
 // ====== 学习页 ======
 const audio = $('#audio');
-let cur = null, sIdx = 0, stopAt = null, loopDone = 0, dragging = false;
+let cur = null, sIdx = 0, stopAt = null, loopDone = 0, dragging = false, lastT = null, pendingT = null;
 const mat = () => db.materials.find(m => m.id === cur.mid);
 const sents = () => mat().sentences;
 const endOf = i => i + 1 < sents().length ? sents()[i+1].start : (isFinite(audio.duration) ? audio.duration : 1e9);
 function idxAt(t){ let k = 0; sents().forEach((s, i) => { if (s.start <= t + 0.05) k = i; }); return k; }
-
+function addLog(sec, n){
+  const k = todayKey(); const e = db.log[k] || (db.log[k] = { sec:0, sents:0 });
+  e.sec += sec; e.sents += n; save();
+}
+function markDone(){
+  const p = db.progress[cur.mid] || {};
+  db.progress[cur.mid] = { ...p, idx: sents().length - 1, done: true, t: Date.now() };
+  save(); toast('本篇语料已完成');
+}
 async function setAudio(){
   const { data, error } = await sb.storage.from('audio').createSignedUrl(`${user.id}/${cur.mid}`, 3600);
   if (error || !data) { audio.removeAttribute('src'); audio.load(); $('#audioTip').textContent = '还没有音频，请先上传'; return; }
@@ -750,11 +1277,16 @@ audio.addEventListener('timeupdate', () => {
   const t = audio.currentTime;
   if (!dragging) $('#seek').value = t;
   $('#cur').textContent = fmt(t);
+  if (!audio.paused) {
+    if (lastT !== null) { const d = t - lastT; if (d > 0 && d < 1.5) addLog(d / audio.playbackRate, 0); }
+    lastT = t;
+  } else lastT = null;
   if (stopAt !== null && t >= stopAt) { audio.pause(); stopAt = null; onSentenceEnd(); return; }
-  if (stopAt === null) { const i = idxAt(t); if (i !== sIdx) { sIdx = i; highlight(); saveProgress(); } }
+  if (stopAt === null) { const i = idxAt(t); if (i !== sIdx) { sIdx = i; addLog(0, 1); highlight(); saveProgress(); } }
 });
+audio.addEventListener('ended', () => { if (cur && sIdx === sents().length - 1) markDone(); });
 audio.addEventListener('play', () => $('#playBtn').textContent = '❚❚');
-audio.addEventListener('pause', () => $('#playBtn').textContent = '▶');
+audio.addEventListener('pause', () => { $('#playBtn').textContent = '▶'; lastT = null; });
 const seekEl = $('#seek');
 seekEl.addEventListener('pointerdown', () => dragging = true);
 seekEl.addEventListener('pointerup', () => dragging = false);
@@ -764,26 +1296,34 @@ seekEl.addEventListener('change', () => { stopAt = null; sIdx = idxAt(audio.curr
 function playS(i, keepLoop){
   const S = sents(); if (!S.length) return;
   if (!audio.getAttribute('src')) return toast('请先上传音频');
+  clearTimeout(pendingT);
   sIdx = Math.max(0, Math.min(i, S.length - 1));
   if (!keepLoop) loopDone = 0;
   audio.playbackRate = Number($('#speed').value);
   audio.currentTime = S[sIdx].start; stopAt = endOf(sIdx);
-  audio.play(); highlight(true); saveProgress();
+  audio.play(); addLog(0, 1); highlight(true); saveProgress();
 }
 function onSentenceEnd(){
   const max = Number($('#loopSel').value);
   if (loopDone + 1 < max) { loopDone++; playS(sIdx, true); return; }
   loopDone = 0;
-  if ($('#cont').checked && sIdx + 1 < sents().length) playS(sIdx + 1);
+  if (sIdx === sents().length - 1) { markDone(); return; }
+  if ($('#cont').checked) {
+    const go = () => playS(sIdx + 1);
+    if (db.settings.pause > 0) pendingT = setTimeout(go, db.settings.pause * 1000);
+    else go();
+  }
 }
 $('#playBtn').onclick = () => {
   if (!audio.getAttribute('src')) return toast('请先上传音频');
-  if (!audio.paused) { audio.pause(); stopAt = null; return; }
+  if (!audio.paused) { audio.pause(); stopAt = null; clearTimeout(pendingT); return; }
   if (stopAt === null) playS(idxAt(audio.currentTime)); else audio.play();
 };
 $('#prevS').onclick = () => playS(sIdx - 1);
 $('#nextS').onclick = () => playS(sIdx + 1);
 $('#speed').onchange = () => audio.playbackRate = Number($('#speed').value);
+$('#showOrig').onchange = e => $('#sents').classList.toggle('hide-orig', !e.target.checked);
+$('#showTr').onchange = e => { $('#sents').classList.toggle('hide-tr', !e.target.checked); if (e.target.checked) ensureTr(sIdx); };
 
 function renderSents(){
   const m = mat();
@@ -794,19 +1334,36 @@ function renderSents(){
         <span class="t">${fmt(s.start)}</span>
         <span class="tx">${s.text.split(/([A-Za-z][A-Za-z'’-]*)/).map((p, j) => j % 2 === 0 ? esc(p) : `<span class="w ${fav.has(wkey(p))?'fav':''}" data-w="${esc(p)}">${esc(p)}</span>`).join('')}</span>
       </div>
+      <div class="trn" data-tr="${i}">${esc(s.tr || '')}</div>
       <textarea class="note" data-n="${i}" rows="1" placeholder="在这句下面写批注、句型、心得…">${esc(s.note || '')}</textarea>
     </div>`).join('');
   $('#studyTitle').textContent = m.title;
+  $('#studyTags').innerHTML = [m.type, m.difficulty, m.accent, m.topic].filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
   sIdx = Math.min(sIdx, m.sentences.length - 1);
   highlight(true);
 }
+async function ensureTr(i){
+  const s = sents()[i]; if (!s || s.tr) return;
+  if (s.text.length > 450) return;
+  try {
+    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(s.text)}&langpair=en|zh-CN`);
+    const j = await r.json();
+    const t = j.responseData && j.responseData.translatedText;
+    if (t) { s.tr = t; save(); const el = document.querySelector(`.trn[data-tr="${i}"]`); if (el) el.textContent = t; }
+  } catch (e) {}
+}
 function highlight(scroll){
-  document.querySelectorAll('.sent').forEach((el, i) => el.classList.toggle('on', i === sIdx));
+  $$('.sent').forEach((el, i) => el.classList.toggle('on', i === sIdx));
   $('#sentInfo').textContent = sents().length ? `第 ${sIdx+1} / ${sents().length} 句` : '';
+  if ($('#showTr').checked) ensureTr(sIdx);
   if (scroll) { const el = document.querySelector(`.sent[data-i="${sIdx}"]`); if (el) el.scrollIntoView({ block:'center', behavior:'smooth' }); }
 }
-function saveProgress(){ db.progress[cur.mid] = { idx: sIdx }; save(); }
-
+function saveProgress(){
+  if (!db.settings.autoSave) return;
+  const p = db.progress[cur.mid] || {};
+  db.progress[cur.mid] = { ...p, idx: sIdx, t: Date.now() };
+  save();
+}
 $('#sents').addEventListener('click', e => {
   if (e.target.closest('textarea')) return;
   const row = e.target.closest('.sent'); if (!row) return;
@@ -824,7 +1381,7 @@ $('#copyAll').onclick = async () => {
   catch (e) { toast('复制失败，请手动选择文本'); }
 };
 
-// 单词弹窗：自动翻译 + 收藏
+// 单词弹窗
 let popKey = null, popDisplay = null, popSentence = null;
 async function getTrans(word){
   const key = wkey(word);
@@ -853,30 +1410,33 @@ async function openPop(el, word, i){
 function refreshFav(){
   const on = db.vocab.some(v => v.mid === cur.mid && v.word === popKey);
   $('#popFav').textContent = on ? '★ 已收藏' : '☆ 收藏';
-  $('#popFav').classList.toggle('on', on);
 }
 $('#popFav').onclick = () => {
   const idx = db.vocab.findIndex(v => v.mid === cur.mid && v.word === popKey);
   if (idx >= 0) db.vocab.splice(idx, 1);
-  else db.vocab.push({ id:'v'+Date.now(), word:popKey, display:popDisplay, meaning:db.dict[popKey] || '', mid:cur.mid, sentence:popSentence, created:Date.now() });
-  save(); refreshFav(); renderSents(); renderTabsCounts();
+  else db.vocab.push({ id:'v' + Date.now(), word:popKey, display:popDisplay, meaning:db.dict[popKey] || '', mid:cur.mid, sentence:popSentence, created:Date.now() });
+  save(); refreshFav(); renderSents();
 };
-
 $('#audioFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
   const { error } = await sb.storage.from('audio').upload(`${user.id}/${cur.mid}`, f, { upsert: true, contentType: f.type });
   if (error) return toast('上传失败：' + error.message);
   mat().hasAudio = true; save(); await setAudio(); toast('音频已上传');
 });
-
 async function openStudy(mid){
-  cur = { mid }; sIdx = db.progress[mid]?.idx || 0; stopAt = null; loopDone = 0;
+  cur = { mid }; sIdx = (db.progress[mid] && db.progress[mid].idx) || 0; stopAt = null; loopDone = 0; lastT = null;
   $('#pop').hidden = true;
-  ['#vHome','#vAll','#vMine','#vProgress'].forEach(s => $(s).hidden = true);
-  $('#vStudy').hidden = false; setNav('mine');
-  renderSents(); await setAudio(); window.scrollTo(0, 0);
+  const s = db.settings;
+  $('#speed').value = String(s.speed); $('#loopSel').value = String(s.loop);
+  $('#cont').checked = !!s.autoNext;
+  $('#showOrig').checked = s.subs !== 'trans'; $('#showTr').checked = s.subs !== 'orig';
+  $('#sents').classList.toggle('hide-orig', !$('#showOrig').checked);
+  $('#sents').classList.toggle('hide-tr', !$('#showTr').checked);
+  go('study');
+  renderSents(); await setAudio();
 }
 $('#backMine').onclick = () => go('mine');
+$('#openUpload').addEventListener('click', () => {}); // 占位，保持事件绑定顺序
 
 // ====== 启动 ======
 renderMode();
